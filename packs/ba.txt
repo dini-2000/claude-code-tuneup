@@ -1,0 +1,28 @@
+# Business analysis: requirements, process, backlog and proposal work.
+# `./setup.sh --pack=ba` installs these on top of the essentials. One skill folder per line; lines starting with # are ignored.
+
+# Requirements
+business-analyst-agent
+requirements-elicitation
+requirements-spec-review
+
+# Product and backlog
+product-manager-toolkit
+agile-product-owner
+
+# Process and operations
+process-mapper
+business-operations-skills
+
+# Projects and plans
+senior-pm
+challenge
+
+# Proposals and contracts
+rfp-responder
+contract-and-proposal-writer
+
+# Jira and Confluence
+jira-expert
+confluence-expert
+atlassian-templates

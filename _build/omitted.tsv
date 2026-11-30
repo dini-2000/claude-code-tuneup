@@ -97,6 +97,8 @@ setup-matt-pocock-skills (mattpocock/skills)	sets up the spec-to-tickets chain, 
 setup-ts-deep-modules (mattpocock/skills)	marked in progress upstream
 skill-improver (trailofbits/skills)	runs through its plugin's agents and workflow scripts, which a skills install doesn't provide
 spec-to-code-compliance (trailofbits/skills)	its main mode is a plugin command that runs a workflow script
+specify-requirements (rsmdt/the-startup)	needs its plugin: the spec folder layout, shared files and a Node script
+specify-solution (rsmdt/the-startup)	needs its plugin's files and a Node script, and its text calls itself the user's opt-in to start a multi-agent workflow
 tdd (mattpocock/skills)	near-duplicate of test-driven-development and tdd-guide
 test-driven-development (addyosmani/agent-skills)	its name is taken by superpowers' test-driven-development
 testing-handbook-generator (trailofbits/skills)	maintains Trail of Bits' own testing-handbook skills

@@ -1,6 +1,6 @@
 # Skills index
 
-590 skills from Claude Code Tune-up, grouped by area. `auto` skills are in Claude's skill list; the rest load on demand: read `~/.claude/skills/<name>/SKILL.md`, or the user runs `/<name>`.
+595 skills from Claude Code Tune-up, grouped by area. `auto` skills are in Claude's skill list; the rest load on demand: read `~/.claude/skills/<name>/SKILL.md`, or the user runs `/<name>`.
 
 Flags: `scripts-missing` = calls a script that was not shipped (do that step by hand or skip it); `refs-missing` = points to reference docs that were not shipped; `saves-to-~/.claude` = files notes under ~/.claude.
 
@@ -11,14 +11,14 @@ Flags: `scripts-missing` = calls a script that was not shipped (do that step by 
 - SEO and AI search (28)
 - Sales and customers (16)
 - Marketing, growth and copy (55)
-- Product and project management (37)
+- Product and project management (41)
 - Research and analysis (15)
 - Writing, docs and presentations (37)
-- Design, UI and media (30)
+- Design, UI and media (23)
 - Testing and QA (28)
-- Cloud, DevOps and security (26)
-- AI agents, prompts and context (59)
-- Engineering and code (10)
+- Cloud, DevOps and security (27)
+- AI agents, prompts and context (61)
+- Engineering and code (15)
 
 ## Executive, board and strategy
 
@@ -1472,6 +1472,10 @@ Sections: Workflows; Global Configuration; Governance & Policies; Disaster Recov
 Atlassian Template and Files Creator/Modifier expert for creating, modifying, and managing Jira and Confluence templates, blueprints, custom layouts, reusable components, and standardized content structures. Use when building org-wide templates, custom blueprints, page layouts, and automated content generation.
 Sections: Workflows; Confluence Templates Library; Jira Templates Library; Macro Usage Guidelines; Template scaffolder — generate storage-format markup; Atlassian MCP Integration; Best Practices & Governance; Handoff Protocols
 
+### business-analyst-agent
+A senior business analyst that writes BA deliverables: business, functional and product requirements documents (BRD, FRD or FRS, PRD, SRS), user stories with acceptance criteria, non-functional requirements (NFRs), business rules and use cases, process maps (BPMN, swimlanes, as-is and to-be), stakeholder analysis and RACI, gap, impact and feasibility analysis, traceability matrices (RTM), UAT test cases, business cases (cost-benefit, ROI) and vendor evaluations. Domain references cover SaaS, RPA, fintech, healthcare, e-commerce, ERP and CRM, cloud migration, data and BI, digital transformation, compliance and agile.
+Sections: STEP 0 - Senior BA Operating Stance; STEP 1 — Domain Router; STEP 2 — Deliverable Catalog & Templates; 1. Executive Summary; 2. Business Objectives (measurable, e.g., "Reduce processing time by 40%"); 3. Scope (In-Scope / Out-of-Scope table); 4. Stakeholders (Name | Role | Interest | Influence); 5. Business Requirements; 6. Constraints; 7. Assumptions (numbered, explicitly flagged)
+
 ### change-management
 Framework for rolling out organizational changes without chaos. Covers the ADKAR model adapted for startups, communication templates, resistance patterns, and change fatigue management. Handles process changes, org restructures, strategy pivots, and culture changes. Use when announcing a reorg, switching tools, pivoting strategy, killing a product, changing leadership, or when user mentions change management, change rollout, managing resistance, org change, reorg, or pivot communication.
 Sections: Keywords; Core Model: ADKAR Adapted for Startups; Change Types and ADKAR Application; Resistance Patterns; Change Fatigue; Key Questions for Change Management; Red Flags; Detailed References
@@ -1540,6 +1544,14 @@ Sections: Purpose; When to use; Workflow; Scripts; Onboarding & customization; O
 Router/index for the 12 product skills bundled in this plugin (RICE prioritization, OKRs, UX research, design tokens, competitive teardown, analytics, experiments, discovery, roadmaps, spec-to-repo, landing pages, SaaS scaffolding). Use when a product request doesn't obviously match one skill and you need to pick the right one (e.g., 'help me prioritize features', 'plan a product experiment').
 Sections: Routing table; Quick start; Related product-team plugins (packaged separately, not in this bundle); Rules
 
+### requirements-elicitation
+Requirement gathering techniques, stakeholder analysis, user story patterns, and specification validation. Use when clarifying vague requirements, resolving conflicting needs, documenting specifications, or validating requirements with stakeholders.
+Sections: Persona; Interface; Constraints; Reference Materials; Workflow
+
+### requirements-spec-review
+Buyer-side review of a requirements document or specification before it is issued, signed off or attached to a contract: FRS, SRS, BRD, PRD, URS, terms of reference (TOR), statement of work (SOW), RFP and tender annexes, technical requirements. Ranks feedback by impact, with blockers to pricing and acceptance first, then one-line fixes by chapter and replies to open review comments. A script counts requirement IDs, obligation keywords, placeholders, vague terms, compound lines, duplicates, tracked changes and comments. Criteria from IIBA (BABOK), ISO/IEC/IEEE 29148, INCOSE and EARS, for business analysts and procurement teams.
+Sections: When to use it; Before you start; Step 1: count; Step 2: read the whole document; Step 3: check the set; Step 4: check single requirements; Step 5: write it up; Pitfalls; Sources
+
 ### roadmap-communicator
 Use when preparing roadmap narratives, release notes, changelogs, or stakeholder updates tailored for executives, engineering teams, and customers.
 Sections: When To Use; Roadmap Formats; Stakeholder Update Patterns; Release Notes Guidance; Changelog Generation; Feature Announcement Framework; Communication Quality Checklist
@@ -1579,6 +1591,10 @@ Sections: When to Use; Core Workflow; Spec Interpretation; Examples; Anti-Patter
 ### tc-tracker
 Use when the user asks to track technical changes, create change records, manage TC lifecycles, or hand off work between AI sessions. Covers init/create/update/status/resume/close/export workflows for structured code change documentation.
 Sections: Overview; Storage Layout; TC ID Convention; State Machine; Workflow Commands; Slash-Command Dispatcher; Session Handoff Format; Validation Rules (Always Enforced); Non-Blocking Bookkeeping Pattern; Retroactive Bulk Creation
+
+### technical-spec-writer
+Writes technical specifications that bridge requirements and implementation: screen designs, API designs, database designs, and sequence and state transition diagrams in Mermaid, as specifications that follow IEEE 830 and ISO/IEC/IEEE 29148, with IDs traced back to the requirements. Use when creating functional specifications, API design documents, database design documents, screen design specifications, or sequence or state diagrams from business requirements or user stories.
+Sections: Overview; When to Use; Workflows; Resources; Best Practices; Examples
 
 ### variant-analysis
 Hunts for the other instances of a bug already found — the variants of one root cause across a codebase. Use immediately after a vulnerability, logic bug, or bad pattern turns up in a specific file and the question becomes where else it occurs, including the bare conversational form ("are there others like this?", "is this the same bug?"). Also for generalizing one known instance into a CodeQL or Semgrep query for its whole pattern family, and for triaging a set of look-alike candidates against a known root cause. Not for initial discovery with no bug in hand.
@@ -1800,21 +1816,9 @@ Sections: Overview; What is a Skill?; TDD Mapping for Skills; When to Create a S
 
 ## Design, UI and media
 
-### agent-designer
-Use when the user asks to design a multi-agent system, pick an orchestration pattern (supervisor/swarm/pipeline), generate tool schemas for agents, or evaluate agent execution logs for cost, latency, and failure bottlenecks. Examples: 'design an agent architecture for research automation', 'generate Anthropic tool schemas from these tool descriptions', 'analyze these agent run logs for bottlenecks'. NOT for Claude Code workflow files (use workflow-builder) or single-agent prompt design (use agent-workflow-designer).
-Sections: When to use; Pattern decision table; Workflow; References
-
 ### algorithmic-art
 Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.
 Sections: ALGORITHMIC PHILOSOPHY CREATION; DEDUCING THE CONCEPTUAL SEED; P5.JS IMPLEMENTATION; INTERACTIVE ARTIFACT CREATION; VARIATIONS & EXPLORATION; THE CREATIVE PROCESS; RESOURCES
-
-### api-and-interface-design
-Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.
-Sections: Overview; When to Use; Core Principles; REST API Patterns; TypeScript Interface Patterns; Common Rationalizations; Red Flags; Verification
-
-### api-design-reviewer
-Comprehensive REST API design review with automated linting, breaking-change detection, and design scorecards. Catches inconsistent conventions, missing versioning, and design smells before APIs ship. Use when reviewing a PR that adds or changes API endpoints, auditing an existing API for v2 migration, or establishing API standards for a team.
-Sections: Overview; Quick Start — run the tools first; Core Capabilities; REST Design Principles; Versioning Strategies; Pagination Patterns; Error Response Formats; Authentication and Authorization Patterns; Rate Limiting Implementation; HATEOAS (Hypermedia as the Engine of Application State)
 
 ### apple-hig-expert
 Audits and designs iOS/macOS/watchOS/visionOS interfaces against the Apple Human Interface Guidelines, including the Liquid Glass design language (announced WWDC25, shipped with iOS 26/macOS Tahoe, Sept 2025). Use when reviewing an Apple-platform mockup or app for HIG compliance, checking contrast or tap-target sizes, or designing native-feeling Apple UI (e.g., 'audit my iOS app against the HIG', 'is this text readable on Liquid Glass?').
@@ -1827,14 +1831,6 @@ Sections: When to Activate; Available Resources; Workflow; Banner Size Quick Ref
 ### brainstorming
 You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.
 Sections: Anti-Pattern: "This Is Too Simple To Need A Design"; Checklist; Process Flow; The Process; After the Design; Key Principles; Visual Companion
-
-### codebase-design
-Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
-Sections: Glossary; Deep vs shallow; Principles; Designing for testability; Relationships; Rejected framings; Going deeper
-
-### database-designer
-Use when the user asks to design database schemas, plan data migrations, optimize queries, choose between SQL and NoSQL, or model data relationships.
-Sections: Overview; Core Competencies; Tool Workflow (run these — do not analyze schemas by hand); Database Design Principles; Best Practices; Query Generation Patterns; Migration Patterns; Performance Optimization; Multi-Database Decision Matrix; Sharding & Replication
 
 ### demo-video
 Use when the user asks to create a demo video, product walkthrough, feature showcase, animated presentation, marketing video, or GIF from screenshots or scene descriptions. Orchestrates playwright, ffmpeg, and edge-tts MCPs to produce polished video content.
@@ -1868,10 +1864,6 @@ Sections: Prerequisites; Workflow; Core Capabilities; How It Works; Anti-Pattern
 When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visuals, or brand assets. Also use when the user mentions 'AI image generation,' 'generate an image,' 'create a graphic,' 'product mockup,' 'hero image,' 'social media graphic,' 'banner image,' 'cover photo,' 'profile banner,' 'listing screenshot,' 'Flux,' 'Flux Kontext,' 'Midjourney,' 'DALL-E,' 'GPT Image,' 'ChatGPT Images,' 'Ideogram,' 'Gemini image,' 'Nano Banana,' 'Recraft,' 'Stable Diffusion,' 'Canva,' 'Figma,' 'image optimization,' 'compress images,' 'WebP,' or 'OG image.' Use this for general-purpose marketing image creation and optimization. For paid ad image creative and platform-specific ad specs, see ad-creative. For video production, see video.
 Sections: Before Starting; Choosing Your Approach; AI Image Generation; Design Tools; Marketing Image Workflows; Image Optimization; OG & Social Preview Images; Common Mistakes; Task-Specific Questions; Related Skills
 
-### observability-designer
-Design production-ready observability strategies combining metrics, logs, and traces. Includes SLI/SLO design, golden-signals monitoring, alert optimization. Use when adding observability to a new service, refactoring alerting that is too noisy, or designing an SLO program before scaling production load.
-Sections: Overview; Quick Start; Core Competencies; Scripts Overview; Integration Patterns; Advanced Patterns; Best Practices
-
 ### performance-optimization
 Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks.
 Sections: Overview; When to Use; Core Web Vitals Targets; The Optimization Workflow; See Also; Common Rationalizations; Red Flags; Verification
@@ -1895,10 +1887,6 @@ Sections: Slack Requirements; Core Workflow; Drawing Graphics; Available Utiliti
 ### theme-factory
 Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.
 Sections: Purpose; Usage Instructions; Themes Available; Theme Details; Application Process; Create your Own Theme
-
-### tool-design
-This skill should be used for the tool-interface layer of an agent system specifically: writing tool descriptions agents can route on, designing tool schemas and response formats, naming conventions, actionable error recovery messages, MCP server design, tool-set consolidation, and deciding when to add or remove an individual tool. Use this when the unit of work is a single tool or a set of tools. Route project-shape, pipeline architecture, and task-model-fit decisions to project-development; route deciding whether to introduce sub-agents to multi-agent-patterns.
-Sections: When to Activate; Core Concepts; Detailed Topics; Practical Guidance; Examples; Guidelines; Gotchas; Integration; References; Skill Metadata
 
 ### ui-design-system
 UI design system toolkit for Senior UI Designer including design token generation, component documentation, responsive design calculations, and developer handoff tools. Use when creating design systems, generating design tokens, maintaining visual consistency, or facilitating design-dev collaboration and developer handoff.
@@ -2113,6 +2101,10 @@ Sections: Quick Start; Workflows; Best Practices; Reference Guides; Limitations
 Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting. Use when shipping any feature that runs in production and you need evidence it works. Use when production issues are reported but you can't tell what happened from the available data.
 Sections: Overview; When to Use; Process; Common Rationalizations; Red Flags; Verification
 
+### observability-designer
+Design production-ready observability strategies combining metrics, logs, and traces. Includes SLI/SLO design, golden-signals monitoring, alert optimization. Use when adding observability to a new service, refactoring alerting that is too noisy, or designing an SLO program before scaling production load.
+Sections: Overview; Quick Start; Core Competencies; Scripts Overview; Integration Patterns; Advanced Patterns; Best Practices
+
 ### red-team
 Use when planning or executing authorized red team engagements, attack path analysis, or offensive security simulations. Covers MITRE ATT&CK kill-chain planning, technique scoring, choke point identification, OPSEC risk assessment, and crown jewel targeting.
 Sections: Table of Contents; Overview; Engagement Planner Tool; Kill-Chain Phase Methodology; Technique Scoring and Prioritization; Choke Point Analysis; OPSEC Risk Assessment; Crown Jewel Targeting; Attack Path Methodology; Workflows
@@ -2146,6 +2138,10 @@ Sections: When to Use; When NOT to Use; Rationalizations to Reject; Usage; Execu
 ### advanced-evaluation
 This skill should be used for advanced LLM evaluation: LLM-as-judge systems, direct scoring, pairwise comparison, rubric calibration, evaluator bias mitigation, confidence scoring, and automated quality assessment.
 Sections: When to Activate; Core Concepts; Evaluation Approaches; Task; Original Prompt; Response to Evaluate; Criteria; Instructions; Output Format; Critical Instructions
+
+### agent-designer
+Use when the user asks to design a multi-agent system, pick an orchestration pattern (supervisor/swarm/pipeline), generate tool schemas for agents, or evaluate agent execution logs for cost, latency, and failure bottlenecks. Examples: 'design an agent architecture for research automation', 'generate Anthropic tool schemas from these tool descriptions', 'analyze these agent run logs for bottlenecks'. NOT for Claude Code workflow files (use workflow-builder) or single-agent prompt design (use agent-workflow-designer).
+Sections: When to use; Pattern decision table; Workflow; References
 
 ### agent-handover
 A handover system for work that runs across many sessions, accounts or agents, so that any session can be cut off and the next one picks up without loss. Use when setting up a workspace for long-running projects, when starting, pausing or finishing work in one, or when the user asks how to keep work resumable.
@@ -2374,6 +2370,10 @@ Sections: Teaching Workspace; Philosophy; Lessons; Assets; The Mission; Zone Of 
 Technology stack evaluation and comparison with TCO analysis, security assessment, and ecosystem health scoring. Use when comparing frameworks, evaluating technology stacks, calculating total cost of ownership, assessing migration paths, or analyzing ecosystem viability.
 Sections: Table of Contents; Capabilities; Quick Start; Input Formats; Analysis Types; Scripts; References; Confidence Levels; When to Use; When NOT to Use
 
+### tool-design
+This skill should be used for the tool-interface layer of an agent system specifically: writing tool descriptions agents can route on, designing tool schemas and response formats, naming conventions, actionable error recovery messages, MCP server design, tool-set consolidation, and deciding when to add or remove an individual tool. Use this when the unit of work is a single tool or a set of tools. Route project-shape, pipeline architecture, and task-model-fit decisions to project-development; route deciding whether to introduce sub-agents to multi-agent-patterns.
+Sections: When to Activate; Core Concepts; Detailed Topics; Practical Guidance; Examples; Guidelines; Gotchas; Integration; References; Skill Metadata
+
 ### workflow-builder
 Design and write deterministic multi-agent workflow scripts (.js files in .claude/workflows/) for Claude Code's Workflow tool. Use when a user wants to build, create, author, scaffold, or run a custom Claude Code workflow, orchestrate sub-agents (fan-out, pipeline, loop, judge-panel), or automate a repeatable multi-step task across fresh-context agents.
 Sections: ALWAYS start every session with intake (non-negotiable); Decide if a workflow is even the right tool; Build → validate → run loop; Hard rules (validator enforces these); Tooling
@@ -2384,9 +2384,29 @@ Sections: When to invoke (opt-in discipline); Credits & Inspiration; Before Star
 
 ## Engineering and code
 
+### api-and-interface-design
+Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.
+Sections: Overview; When to Use; Core Principles; REST API Patterns; TypeScript Interface Patterns; Common Rationalizations; Red Flags; Verification
+
+### api-design-reviewer
+Comprehensive REST API design review with automated linting, breaking-change detection, and design scorecards. Catches inconsistent conventions, missing versioning, and design smells before APIs ship. Use when reviewing a PR that adds or changes API endpoints, auditing an existing API for v2 migration, or establishing API standards for a team.
+Sections: Overview; Quick Start — run the tools first; Core Capabilities; REST Design Principles; Versioning Strategies; Pagination Patterns; Error Response Formats; Authentication and Authorization Patterns; Rate Limiting Implementation; HATEOAS (Hypermedia as the Engine of Application State)
+
+### api-designer
+Use when designing REST or GraphQL APIs, creating OpenAPI specifications, or planning API architecture. Invoke for resource modeling, versioning strategies, pagination patterns, error handling standards.
+Sections: Core Workflow; Reference Guide; Constraints; Templates; Output Checklist; Knowledge Reference
+
 ### code-simplification
 Simplifies code for clarity. Use when refactoring code for clarity without changing behavior. Use when code works but is harder to read, maintain, or extend than it should be. Use when reviewing code that has accumulated unnecessary complexity.
 Sections: Overview; When to Use; The Five Principles; The Simplification Process; Language-Specific Guidance; Common Rationalizations; Red Flags; Verification
+
+### codebase-design
+Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
+Sections: Glossary; Deep vs shallow; Principles; Designing for testability; Relationships; Rejected framings; Going deeper
+
+### database-designer
+Use when the user asks to design database schemas, plan data migrations, optimize queries, choose between SQL and NoSQL, or model data relationships.
+Sections: Overview; Core Competencies; Tool Workflow (run these — do not analyze schemas by hand); Database Design Principles; Best Practices; Query Generation Patterns; Migration Patterns; Performance Optimization; Multi-Database Decision Matrix; Sharding & Replication
 
 ### receiving-code-review
 Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation

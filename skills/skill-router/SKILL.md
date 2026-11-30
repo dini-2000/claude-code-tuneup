@@ -1,6 +1,6 @@
 ---
 name: skill-router
-description: Finds and loads the right specialist playbook from the 585 on-demand skills in ~/.claude/skills, which are kept out of the skill list to save context. Use when a task is in a specialist area (finance and market data, strategy or board advice, research, SEO, marketing, copywriting, engineering, cloud, security, compliance and audits, design, product, sales, data) and no listed skill already covers it, at the start of a substantive task, or when the user asks for the best skill or names a skill that is not in the list.
+description: Finds and loads the right specialist playbook from the 590 on-demand skills in ~/.claude/skills, which are kept out of the skill list to save context. Use when a task is in a specialist area (finance and market data, strategy or board advice, research, SEO, marketing, copywriting, engineering, cloud, security, compliance and audits, design, product, sales, data) and no listed skill already covers it, at the start of a substantive task, or when the user asks for the best skill or names a skill that is not in the list.
 ---
 
 # Skill router
@@ -8,7 +8,7 @@ description: Finds and loads the right specialist playbook from the 585 on-deman
 Claude Code Tune-up is installed with `disable-model-invocation: true` on every skill except this one, stop-slop, context-optimization, systematic-debugging, verification-before-completion and routine. On-demand skills cost no context: the user can run any of them as `/name`, and you load one by reading its file.
 
 ## Find and load a skill
-1. Search: `python3 ~/.claude/skills/skill-router/find.py "<3 to 6 key terms>"` prints the five closest skills and says when none fits well. On Windows, where `python3` is often a Microsoft Store stub, run it with `python` or `py -3`.
+1. Search: `python3 ~/.claude/skills/skill-router/find.py "<3 to 6 key terms for the kind of work, such as its field and task>"` prints the five closest skills and says when none fits well. On Windows, where `python3` is often a Microsoft Store stub, run it with `python` or `py -3`.
    For a plain text search: `grep -i -E 'word1|word2' ~/.claude/skills/skill-router/catalog.tsv | cut -c1-300`, or start from the domain map below.
 2. For detail, read that skill's entry in `~/.claude/skills/skill-router/INDEX.md` (grouped by area, with each skill's sections), e.g. `grep -n -A4 '^### name$' INDEX.md`.
 3. Pick the single best match, at most two, and read `~/.claude/skills/<name>/SKILL.md`.
@@ -30,6 +30,7 @@ Claude Code Tune-up is installed with `disable-model-invocation: true` on every 
 - Marketing and growth: marketing-plan, product-marketing, launch, content-strategy, emails, cold-email, ads, ad-creative, page-cro, marketing-psychology, public-relations, social
 - SEO and AI search: seo, seo-audit, seo-technical, ai-seo, aeo, schema-markup, seo-programmatic, seo-local
 - Product and delivery: product-strategist, product-discovery, senior-pm, agile-product-owner, code-to-prd, spec-driven-workflow, roadmap-communicator, experiment-designer, ab-testing
+- Business analysis and requirements: business-analyst-agent, requirements-elicitation, requirements-spec-review, technical-spec-writer, process-mapper, api-designer
 - Engineering: senior-architect, senior-backend, senior-frontend, senior-fullstack, code-reviewer, adversarial-reviewer, tdd-guide, zero-hallucination-coder, database-designer, rag-architect, mcp-builder, performance-profiler, tech-debt-tracker
 - Cloud, DevOps and security: aws-solution-architect, azure-cloud-architect, gcp-cloud-architect, senior-devops, docker-development, kubernetes-operator, terraform-patterns, ci-cd-pipeline-builder, senior-security, cloud-security, threat-detection, incident-commander
 - Testing (Playwright commands are pw-*): pw, webapp-testing, senior-qa, api-test-suite-builder

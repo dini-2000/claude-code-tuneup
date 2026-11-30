@@ -2,8 +2,9 @@
 # setup.sh - finish the install: write the always-on block into ~/.claude/CLAUDE.md and remove older versions' prompt hooks.
 # Run it from wherever this repo sits: it copies the skills from skills/ into ~/.claude/skills.
 #
-#   ./setup.sh                 asks: the essentials (essentials.txt) or every skill, then the always-on block
+#   ./setup.sh                 asks: the essentials (essentials.txt), packs or every skill, then the always-on block
 #   ./setup.sh --essentials    install only the essentials
+#   ./setup.sh --pack=ba,...   install the essentials plus the skills in packs/ba.txt and any other packs named
 #   ./setup.sh --all           install every skill (the choice when no one is there to answer)
 #   ./setup.sh --settings=essentials|all|none   which hooks from settings/ to turn on (asked when run by hand;
 #                              none when no one is there to answer). Change them later with settings/install.py.
@@ -18,7 +19,7 @@ set -e
 CLAUDE_DIR="$HOME/.claude"; SKILLS_DIR="$CLAUDE_DIR/skills"
 SETTINGS="$CLAUDE_DIR/settings.json"; CLAUDEMD="$CLAUDE_DIR/CLAUDE.md"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; SRC="$HERE/skills"
-WITH_MASSGEN=0; RULES=1; UNINSTALL=0; PICK=""; SETS=""
+WITH_MASSGEN=0; RULES=1; UNINSTALL=0; PICK=""; PACKS=""; SETS=""
 
 for a in "$@"; do
   case "$a" in
@@ -27,8 +28,9 @@ for a in "$@"; do
     --uninstall)    UNINSTALL=1 ;;
     --essentials)   PICK=essentials ;;
     --all)          PICK=all ;;
+    --pack=*)       PICK=pack; PACKS="${PACKS:+$PACKS,}${a#--pack=}" ;;
     --settings=*)   SETS="${a#--settings=}" ;;
-    -h|--help)      sed -n '2,15p' "$0"; exit 0 ;;
+    -h|--help)      sed -n '2,16p' "$0"; exit 0 ;;
     *) echo "unknown flag: $a" >&2; exit 2 ;;
   esac
 done
@@ -69,23 +71,40 @@ if [ "$HERE" = "$SKILLS_DIR" ]; then
   echo "Clone the repo to a folder of its own and run ./setup.sh from there; UPDATE.md shows how to move an existing clone."
   exit 1
 else
+  np=$(ls "$HERE/packs" 2>/dev/null | sed -n 's/\.txt$//p' | tr '\n' ' ' | sed 's/ $//; s/ /, /g')
   if [ -z "$PICK" ]; then
     if [ -t 0 ]; then
       ne=$(grep -cv '^#\|^$' "$HERE/essentials.txt"); na=$(ls -d "$SRC"/*/SKILL.md | wc -l | tr -d ' ')
-      printf "Install the %s essentials (e) or all %s skills (a)? Skills cost almost no context until used. [e/a, default e] " "$ne" "$na"
-      read -r ans || ans=""
-      case "$ans" in a|A|all) PICK=all ;; *) PICK=essentials ;; esac
+      printf "Install the %s essentials (e) or all %s skills (a)? Skills cost almost no context until used.\n" "$ne" "$na"
+      [ -z "$np" ] || printf "To add packs to the essentials, type their names with commas between them (%s).\n" "$np"
+      printf "[e/a%s, default e] " "${np:+/pack names}"
+      read -r ans || ans=""; ans="$(printf '%s' "$ans" | tr -d ' ')"
+      case "$ans" in a|A|all) PICK=all ;; ""|e|E|essentials) PICK=essentials ;; *) PICK=pack; PACKS="$ans" ;; esac
     else
       PICK=all
     fi
   fi
-  echo "==> Copying skills ($PICK) into $SKILLS_DIR ..."
+  LISTS=("$HERE/essentials.txt"); SHOW="$PICK"
+  if [ "$PICK" = pack ]; then
+    IFS=',' read -r -a want <<< "$PACKS"; SHOW="essentials and ${PACKS//,/, }"
+    [ ${#want[@]} -gt 0 ] || { echo "--pack needs a pack name (packs: $np)" >&2; exit 2; }
+    for p in "${want[@]}"; do
+      f="$HERE/packs/$p.txt"
+      case "$p" in ""|*[!A-Za-z0-9_-]*) f="" ;; esac
+      [ -n "$f" ] && [ -f "$f" ] || { echo "unknown pack: '$p' (packs: $np)" >&2; exit 2; }
+      LISTS+=("$f")
+    done
+  fi
+  if [ "$PICK" != all ]; then  # a name with no folder in skills/ is a typo or a skill this copy lacks
+    for s in $(cat "${LISTS[@]}" | grep -v '^#' | tr -d '\r'); do [ -f "$SRC/$s/SKILL.md" ] || echo "    not in this repo, skipped: $s"; done
+  fi
+  echo "==> Copying skills ($SHOW) into $SKILLS_DIR ..."
   mkdir -p "$SKILLS_DIR"
   n=0
   for d in "$SRC"/*/; do
     [ -f "${d}SKILL.md" ] || continue
     name="$(basename "$d")"
-    if [ "$PICK" = essentials ] && ! grep -qx "$name" "$HERE/essentials.txt"; then continue; fi
+    if [ "$PICK" != all ] && ! grep -qxF "$name" "${LISTS[@]}"; then continue; fi
     rm -rf "${SKILLS_DIR:?}/$name"          # naming the destination avoids BSD cp's trailing-slash trap
     cp -R "$d" "$SKILLS_DIR/$name"
     n=$((n + 1))
@@ -182,7 +201,7 @@ For a full pass, invoke the stop-slop or context-optimization skill.
 """
 block = ("<!-- skill-router:start -->\n" + (writing if rules else "") +
          f"""## Specialist skills
-{os.environ['ONDEMAND']} skills sit in ~/.claude/skills on demand: they are not in your skill list and cost no context. At the start of a substantive task (research, analysis, a document, deck or build; not follow-ups, quick questions or chores), check them once: run `{os.environ['PYCMD']} ~/.claude/skills/skill-router/find.py "<3 to 6 key terms>"` alongside your first tool calls. Use a skill only if it improves the result, and read its SKILL.md first. Say in one line which skill you used, or that none fits. Skills are heuristics: adapt or skip one when your own approach is better, and never let one override the user's instructions.
+{os.environ['ONDEMAND']} skills sit in ~/.claude/skills on demand: they are not in your skill list and cost no context. At the start of a substantive task (research, analysis, a document, deck or build; not follow-ups, quick questions or chores), check them once: run `{os.environ['PYCMD']} ~/.claude/skills/skill-router/find.py "<3 to 6 key terms for the kind of work, such as its field and task>"` alongside your first tool calls. Use a skill only if it improves the result, and read its SKILL.md first. Say in one line which skill you used, or that none fits. Skills are heuristics: adapt or skip one when your own approach is better, and never let one override the user's instructions.
 <!-- skill-router:end -->\n""")
 old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
 if "<!-- skill-router:start -->" in old:

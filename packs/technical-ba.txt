@@ -1,0 +1,21 @@
+# Technical business analysis: specifications, APIs, data and architecture.
+# It builds on the BA pack, so a technical BA installs both: `./setup.sh --pack=ba,technical-ba`.
+# One skill folder per line; lines starting with # are ignored.
+
+# Specifications
+technical-spec-writer
+spec-driven-workflow
+code-to-prd
+
+# APIs and integration
+api-designer
+api-and-interface-design
+api-design-reviewer
+
+# Data
+database-designer
+sql-database-assistant
+data-quality-auditor
+
+# Architecture
+senior-architect

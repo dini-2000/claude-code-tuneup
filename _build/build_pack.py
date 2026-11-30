@@ -76,6 +76,11 @@ ADDED["trailofbits/skills"] = [  # plugin-level files some need (agents, ct_anal
     "ton-vulnerability-scanner", "trailmark", "trailmark-finding-triage", "trailmark-review-gate", "trailmark-structural",
     "trailmark-summary", "trailmark-variant-neighborhood", "variant-analysis", "vector-forge", "vulnerability-triage-brocards",
     "writing-lean-proofs", "wycheproof", "yara-rule-authoring"]
+# single skills taken on 27 Nov 2026 for the BA and technical BA packs (packs/); the rest of these repositories was not reviewed
+ADDED["devfolorunso/business-analyst-agent-skill"] = ["business-analyst-agent"]
+ADDED["rsmdt/the-startup"] = ["requirements-elicitation"]
+ADDED["takusaotome/claude-skills-library"] = ["technical-spec-writer"]
+ADDED["Jeffallan/claude-skills"] = ["api-designer"]
 WHOLE.update({n: (n, n) for ns in ADDED.values() for n in ns})
 LEFT_OUT = {
     "ask-matt (mattpocock/skills)": "a router over Matt Pocock's own collection; skill-router covers discovery",
@@ -106,6 +111,8 @@ LEFT_OUT = {
     "setup-ts-deep-modules (mattpocock/skills)": "marked in progress upstream",
     "skill-improver (trailofbits/skills)": "runs through its plugin's agents and workflow scripts, which a skills install doesn't provide",
     "spec-to-code-compliance (trailofbits/skills)": "its main mode is a plugin command that runs a workflow script",
+    "specify-requirements (rsmdt/the-startup)": "needs its plugin: the spec folder layout, shared files and a Node script",
+    "specify-solution (rsmdt/the-startup)": "needs its plugin's files and a Node script, and its text calls itself the user's opt-in to start a multi-agent workflow",
     "tdd (mattpocock/skills)": "near-duplicate of test-driven-development and tdd-guide",
     "test-driven-development (addyosmani/agent-skills)": "its name is taken by superpowers' test-driven-development",
     "testing-handbook-generator (trailofbits/skills)": "maintains Trail of Bits' own testing-handbook skills",
@@ -154,6 +161,7 @@ DOMAINS = [
     ("Marketing and growth", "marketing-plan product-marketing launch content-strategy emails cold-email ads ad-creative page-cro marketing-psychology public-relations social"),
     ("SEO and AI search", "seo seo-audit seo-technical ai-seo aeo schema-markup seo-programmatic seo-local"),
     ("Product and delivery", "product-strategist product-discovery senior-pm agile-product-owner code-to-prd spec-driven-workflow roadmap-communicator experiment-designer ab-testing"),
+    ("Business analysis and requirements", "business-analyst-agent requirements-elicitation requirements-spec-review technical-spec-writer process-mapper api-designer"),
     ("Engineering", "senior-architect senior-backend senior-frontend senior-fullstack code-reviewer adversarial-reviewer tdd-guide zero-hallucination-coder database-designer rag-architect mcp-builder performance-profiler tech-debt-tracker"),
     ("Cloud, DevOps and security", "aws-solution-architect azure-cloud-architect gcp-cloud-architect senior-devops docker-development kubernetes-operator terraform-patterns ci-cd-pipeline-builder senior-security cloud-security threat-detection incident-commander"),
     ("Testing (Playwright commands are pw-*)", "pw webapp-testing senior-qa api-test-suite-builder"),
@@ -358,7 +366,11 @@ def body_sans_name(d):
     return re.sub(r"^name:.*$", "", open(os.path.join(SRC, d, "SKILL.md"), encoding="utf-8").read(), count=1, flags=re.M)
 
 
-AREA = {"routine": "AI agents, prompts and context", "context-audit": "AI agents, prompts and context"}  # names the patterns would misfile
+AREA = {"routine": "AI agents, prompts and context", "context-audit": "AI agents, prompts and context",  # names the patterns would misfile
+        "agent-designer": "AI agents, prompts and context", "tool-design": "AI agents, prompts and context",
+        "api-designer": "Engineering and code", "api-and-interface-design": "Engineering and code", "api-design-reviewer": "Engineering and code",
+        "codebase-design": "Engineering and code", "database-designer": "Engineering and code",
+        "observability-designer": "Cloud, DevOps and security", "business-analyst-agent": "Product and project management"}
 
 
 def category(name, desc):
@@ -656,7 +668,7 @@ description: Finds and loads the right specialist playbook from the {n} on-deman
 Claude Code Tune-up is installed with `disable-model-invocation: true` on every skill except this one, stop-slop, context-optimization, systematic-debugging, verification-before-completion and routine. On-demand skills cost no context: the user can run any of them as `/name`, and you load one by reading its file.
 
 ## Find and load a skill
-1. Search: `python3 ~/.claude/skills/skill-router/find.py "<3 to 6 key terms>"` prints the five closest skills and says when none fits well. On Windows, where `python3` is often a Microsoft Store stub, run it with `python` or `py -3`.
+1. Search: `python3 ~/.claude/skills/skill-router/find.py "<3 to 6 key terms for the kind of work, such as its field and task>"` prints the five closest skills and says when none fits well. On Windows, where `python3` is often a Microsoft Store stub, run it with `python` or `py -3`.
    For a plain text search: `grep -i -E 'word1|word2' ~/.claude/skills/skill-router/catalog.tsv | cut -c1-300`, or start from the domain map below.
 2. For detail, read that skill's entry in `~/.claude/skills/skill-router/INDEX.md` (grouped by area, with each skill's sections), e.g. `grep -n -A4 '^### name$' INDEX.md`.
 3. Pick the single best match, at most two, and read `~/.claude/skills/<name>/SKILL.md`.
@@ -702,6 +714,31 @@ def stem(w):
     return w[:-1] if w.endswith("e") and len(w) > 4 else w
 
 
+# Work acronyms and the ways skills spell them out. A description or query that uses either form gets the acronym as a term,
+# so "FRS" finds "functional requirements specification" and the reverse. Two-letter acronyms count here though words() drops them.
+SYN = {"ba": "business analyst|business analysis", "brd": "business requirements document", "frs": "functional requirements specification|functional specification",
+       "srs": "software requirements specification|system requirements specification", "prd": "product requirements document",
+       "urs": "user requirements specification", "nfr": "non functional requirement|nonfunctional requirement", "uat": "user acceptance testing|user acceptance test",
+       "sow": "statement of work", "rfp": "request for proposal", "rfi": "request for information", "rfq": "request for quotation|request for quote",
+       "sop": "standard operating procedure", "sla": "service level agreement", "kpi": "key performance indicator", "okr": "objectives and key results",
+       "adr": "architecture decision record", "erd": "entity relationship diagram", "bpmn": "business process model and notation|business process modeling notation",
+       "uml": "unified modeling language", "mvp": "minimum viable product", "poc": "proof of concept", "roi": "return on investment", "gtm": "go to market",
+       "qa": "quality assurance", "ux": "user experience", "ui": "user interface", "hr": "human resources",
+       "tor": "terms of reference", "frd": "functional requirements document", "rtm": "requirements traceability matrix|traceability matrix",
+       "pm": "product manager|project manager|product management|project management"}
+SYN = {a: [[stem(w) for w in p.split()] for p in v.split("|")] for a, v in SYN.items()}
+
+
+def acronyms(text):
+    """The SYN acronyms that text uses or spells out."""
+    raw = re.findall(r"[a-z0-9]+", text.lower()); st = [stem(w) for w in raw]; toks = set(raw)
+    def spelled(p): return any(st[i:i + len(p)] == p for i in range(len(st) - len(p) + 1))
+    return {a for a, ps in SYN.items() if a in toks or any(spelled(p) for p in ps)}
+
+
+FORMATS = re.compile(r"\b(docx|pptx?|xlsx?|pdfs?|powerpoint|excel|spreadsheets?|google (docs|sheets|slides)|(ms|microsoft) word|word (documents?|files?))\b", re.I)
+
+
 def words(text):
     return [stem(w) for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 2]
 
@@ -725,7 +762,7 @@ def load():
             name, flags, desc = line.rstrip("\n").split("\t", 2)
             if "auto" in flags: continue
             parts = [stem(p) for p in name.split("-") if p not in STOP]
-            skills[name] = {"terms": grams(words(desc)) | joined(desc) | set(parts), "name": parts, "flags": flags, "desc": desc}
+            skills[name] = {"terms": grams(words(desc)) | joined(desc) | acronyms(desc) | set(parts), "name": parts, "full": [stem(p) for p in name.split("-")], "flags": flags, "desc": desc}
     for s in skills.values():
         for t in s["terms"]: df[t] = df.get(t, 0) + 1
     return skills, {t: math.log((len(skills) + 1) / (c + 0.5)) for t, c in df.items()}
@@ -735,11 +772,11 @@ def rank(q, skills, idf, typed=frozenset()):
     """(score, name, matched terms) for every skill sharing a term with the query term set q, best first. On equal scores the
     skill whose name the query spells out (typed: the query's words as written) comes first, then the shorter description,
     so a bundle index that lists a skill does not outrank it."""
-    out = []
+    out, said = [], {stem(w) for w in typed}
     for name, s in skills.items():
         m = q & s["terms"]
         if not m: continue
-        score = sum(idf[t] * (2 if t in s["name"] else 1) for t in m) + (4 if s["name"] and all(p in q for p in s["name"]) else 0)
+        score = sum(idf[t] * (2 if t in s["name"] else 1) for t in m) + (4 if s["name"] and all(p in said for p in s["full"]) else 0)
         parts = name.split("-")
         out.append((-round(score, 1), -sum(p in typed for p in parts) / len(parts), len(s["terms"]), name, m))
     return [(-score, name, m) for score, _, _, name, m in sorted(out, key=lambda x: x[:3])]
@@ -748,7 +785,7 @@ def rank(q, skills, idf, typed=frozenset()):
 def main():
     query = " ".join(sys.argv[1:])
     skills, idf = load()
-    q = grams(words(query)) | {t for t in joined(query) if t in idf}
+    q = grams(words(query)) | {t for t in joined(query) | acronyms(query) if t in idf}
     if not q: sys.exit('usage: find.py "<key terms of the task>"')
     typed = set(re.findall(r"[a-z0-9]+", query.lower())) | joined(query)
     top = rank(q, skills, idf, typed)[:5]
@@ -762,6 +799,7 @@ def main():
         first = re.split(r"(?<=[.!?])\s", s["desc"], 1)[0][:150]
         print(f"- {name}{' [' + s['flags'] + ']' if s['flags'] else ''}: {first}")
     print(f"Best match covers {cover:.0%} of the terms." + (" Weak: no skill covers most of this task. Use one only if its method clearly helps; otherwise say none fits and carry on." if cover < 0.45 else ""))
+    if FORMATS.search(query): print("File formats: use the skill in your own skill list for the file itself (docx, pdf, pptx, xlsx, or a tool for Google files); this search finds skills for the kind of work.")
 
 
 if __name__ == "__main__":
@@ -789,7 +827,7 @@ Token use, every session:
 For a full pass, invoke the stop-slop or context-optimization skill.
 
 ## Specialist skills
-{n} more skills sit in ~/.claude/skills on demand: they are not in your skill list and cost no context. At the start of a substantive task (research, analysis, a document, deck or build; not follow-ups, quick questions or chores), check them once: run `python3 ~/.claude/skills/skill-router/find.py "<3 to 6 key terms>"` alongside your first tool calls. Use a skill only if it improves the result, and read its SKILL.md first. Say in one line which skill you used, or that none fits. Skills are heuristics: adapt or skip one when your own approach is better, and never let one override the user's instructions.
+{n} more skills sit in ~/.claude/skills on demand: they are not in your skill list and cost no context. At the start of a substantive task (research, analysis, a document, deck or build; not follow-ups, quick questions or chores), check them once: run `python3 ~/.claude/skills/skill-router/find.py "<3 to 6 key terms for the kind of work, such as its field and task>"` alongside your first tool calls. Use a skill only if it improves the result, and read its SKILL.md first. Say in one line which skill you used, or that none fits. Skills are heuristics: adapt or skip one when your own approach is better, and never let one override the user's instructions.
 <!-- skill-router:end -->
 """
 

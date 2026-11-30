@@ -23,6 +23,31 @@ def stem(w):
     return w[:-1] if w.endswith("e") and len(w) > 4 else w
 
 
+# Work acronyms and the ways skills spell them out. A description or query that uses either form gets the acronym as a term,
+# so "FRS" finds "functional requirements specification" and the reverse. Two-letter acronyms count here though words() drops them.
+SYN = {"ba": "business analyst|business analysis", "brd": "business requirements document", "frs": "functional requirements specification|functional specification",
+       "srs": "software requirements specification|system requirements specification", "prd": "product requirements document",
+       "urs": "user requirements specification", "nfr": "non functional requirement|nonfunctional requirement", "uat": "user acceptance testing|user acceptance test",
+       "sow": "statement of work", "rfp": "request for proposal", "rfi": "request for information", "rfq": "request for quotation|request for quote",
+       "sop": "standard operating procedure", "sla": "service level agreement", "kpi": "key performance indicator", "okr": "objectives and key results",
+       "adr": "architecture decision record", "erd": "entity relationship diagram", "bpmn": "business process model and notation|business process modeling notation",
+       "uml": "unified modeling language", "mvp": "minimum viable product", "poc": "proof of concept", "roi": "return on investment", "gtm": "go to market",
+       "qa": "quality assurance", "ux": "user experience", "ui": "user interface", "hr": "human resources",
+       "tor": "terms of reference", "frd": "functional requirements document", "rtm": "requirements traceability matrix|traceability matrix",
+       "pm": "product manager|project manager|product management|project management"}
+SYN = {a: [[stem(w) for w in p.split()] for p in v.split("|")] for a, v in SYN.items()}
+
+
+def acronyms(text):
+    """The SYN acronyms that text uses or spells out."""
+    raw = re.findall(r"[a-z0-9]+", text.lower()); st = [stem(w) for w in raw]; toks = set(raw)
+    def spelled(p): return any(st[i:i + len(p)] == p for i in range(len(st) - len(p) + 1))
+    return {a for a, ps in SYN.items() if a in toks or any(spelled(p) for p in ps)}
+
+
+FORMATS = re.compile(r"\b(docx|pptx?|xlsx?|pdfs?|powerpoint|excel|spreadsheets?|google (docs|sheets|slides)|(ms|microsoft) word|word (documents?|files?))\b", re.I)
+
+
 def words(text):
     return [stem(w) for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 2]
 
@@ -46,7 +71,7 @@ def load():
             name, flags, desc = line.rstrip("\n").split("\t", 2)
             if "auto" in flags: continue
             parts = [stem(p) for p in name.split("-") if p not in STOP]
-            skills[name] = {"terms": grams(words(desc)) | joined(desc) | set(parts), "name": parts, "flags": flags, "desc": desc}
+            skills[name] = {"terms": grams(words(desc)) | joined(desc) | acronyms(desc) | set(parts), "name": parts, "full": [stem(p) for p in name.split("-")], "flags": flags, "desc": desc}
     for s in skills.values():
         for t in s["terms"]: df[t] = df.get(t, 0) + 1
     return skills, {t: math.log((len(skills) + 1) / (c + 0.5)) for t, c in df.items()}
@@ -56,11 +81,11 @@ def rank(q, skills, idf, typed=frozenset()):
     """(score, name, matched terms) for every skill sharing a term with the query term set q, best first. On equal scores the
     skill whose name the query spells out (typed: the query's words as written) comes first, then the shorter description,
     so a bundle index that lists a skill does not outrank it."""
-    out = []
+    out, said = [], {stem(w) for w in typed}
     for name, s in skills.items():
         m = q & s["terms"]
         if not m: continue
-        score = sum(idf[t] * (2 if t in s["name"] else 1) for t in m) + (4 if s["name"] and all(p in q for p in s["name"]) else 0)
+        score = sum(idf[t] * (2 if t in s["name"] else 1) for t in m) + (4 if s["name"] and all(p in said for p in s["full"]) else 0)
         parts = name.split("-")
         out.append((-round(score, 1), -sum(p in typed for p in parts) / len(parts), len(s["terms"]), name, m))
     return [(-score, name, m) for score, _, _, name, m in sorted(out, key=lambda x: x[:3])]
@@ -69,7 +94,7 @@ def rank(q, skills, idf, typed=frozenset()):
 def main():
     query = " ".join(sys.argv[1:])
     skills, idf = load()
-    q = grams(words(query)) | {t for t in joined(query) if t in idf}
+    q = grams(words(query)) | {t for t in joined(query) | acronyms(query) if t in idf}
     if not q: sys.exit('usage: find.py "<key terms of the task>"')
     typed = set(re.findall(r"[a-z0-9]+", query.lower())) | joined(query)
     top = rank(q, skills, idf, typed)[:5]
@@ -83,6 +108,7 @@ def main():
         first = re.split(r"(?<=[.!?])\s", s["desc"], 1)[0][:150]
         print(f"- {name}{' [' + s['flags'] + ']' if s['flags'] else ''}: {first}")
     print(f"Best match covers {cover:.0%} of the terms." + (" Weak: no skill covers most of this task. Use one only if its method clearly helps; otherwise say none fits and carry on." if cover < 0.45 else ""))
+    if FORMATS.search(query): print("File formats: use the skill in your own skill list for the file itself (docx, pdf, pptx, xlsx, or a tool for Google files); this search finds skills for the kind of work.")
 
 
 if __name__ == "__main__":

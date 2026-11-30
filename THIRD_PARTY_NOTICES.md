@@ -2,7 +2,7 @@
 
 The skill folders in this repository hold SKILL.md files plus the scripts, references, data, templates and fonts those files use. The supporting files come from the open-source repositories below, fetched at the commits shown and checked against each repository's git hashes. Where two commits are shown, the earlier one is the version the skill texts were written against; files that are the same at both commits, and a few later safety fixes, are listed under the later one. `_build/vendor/MANIFEST.tsv` lists every file with its source path and git blob SHA. Each file keeps its original licence. `_build/fixes/` holds this repository's corrections to some of those files, plus files written to complete skills whose texts name files their authors never published; setup lays them over the fetched files, and modified files keep their original licence. `_build/fixes/SOURCES.md` lists the upstream version each one starts from and what changed.
 
-The MIT licence in LICENSE covers only Claude Code Tune-up's own files: setup.sh, essentials.txt, settings/, the skill-router, routine, context-audit and agent-handover skills (in skills/ under those names), the code, themes and samples written for the Decks, Docs and Graphics kit (skills/decks-docs-graphics), the README images in assets/ and the scripts in _build/. Every other skill, every file under _build/vendor/, and the fonts, icons, libraries and adapted themes inside Decks, Docs and Graphics belong to their original authors and keep their own licences, as listed below.
+The MIT licence in LICENSE covers only Claude Code Tune-up's own files: setup.sh, essentials.txt, packs/, settings/, the skill-router, routine, context-audit, agent-handover and requirements-spec-review skills (in skills/ under those names), the code, themes and samples written for the Decks, Docs and Graphics kit (skills/decks-docs-graphics), the README images in assets/ and the scripts in _build/. Every other skill, every file under _build/vendor/, and the fonts, icons, libraries and adapted themes inside Decks, Docs and Graphics belong to their original authors and keep their own licences, as listed below.
 
 ## AgriciDaniel/claude-seo
 
@@ -14,6 +14,36 @@ MIT License:
 MIT License
 
 Copyright (c) 2026 agricidaniel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Jeffallan/claude-skills
+
+Commit `d98d06edb54c25cfb94017c0ef830342a34a43ba`, https://github.com/Jeffallan/claude-skills. One skill taken whole, SKILL.md included: api-designer. Its npx lint and mock steps are marked optional (_build/fixes/SOURCES.md).
+
+MIT License:
+
+```
+MIT License
+
+Copyright (c) 2025
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -140,6 +170,36 @@ MIT License:
 MIT License
 
 Copyright (c) 2025 Corey Haines
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## devfolorunso/business-analyst-agent-skill
+
+Commit `6f6ae5286990b27f50d25171bdaeecc47b274688`, https://github.com/devfolorunso/business-analyst-agent-skill. One skill taken whole, SKILL.md included: business-analyst-agent. Its description is shorter, and regulatory details in four reference files are corrected (_build/fixes/SOURCES.md).
+
+MIT License:
+
+```
+MIT License
+
+Copyright (c) 2026
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -292,6 +352,66 @@ MIT License:
 MIT License
 
 Copyright (c) 2025 Jesse Vincent
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## rsmdt/the-startup
+
+Commit `e803d51fdb423271d3dde189f5416f3ec51386a9`, https://github.com/rsmdt/the-startup. One skill taken whole, SKILL.md included: requirements-elicitation. specify-requirements and specify-solution were left out, with their reasons in _build/omitted.tsv.
+
+MIT License:
+
+```
+MIT License
+
+Copyright (c) 2025-current Rudolf Schmidt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## takusaotome/claude-skills-library
+
+Commit `dd1fb14d0fc6937104657c9ff1770abc57e81683`, https://github.com/takusaotome/claude-skills-library. One skill taken, SKILL.md included: technical-spec-writer, without its Japanese full-spec template. Its SKILL.md is in English throughout, and an API key example is a placeholder (_build/fixes/SOURCES.md).
+
+MIT License:
+
+```
+MIT License
+
+Copyright (c) 2026 Claude Skills Library Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
