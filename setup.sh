@@ -2,9 +2,12 @@
 # setup.sh - finish the install: write the always-on block into ~/.claude/CLAUDE.md and remove older versions' prompt hooks.
 # Run it from wherever this repo sits: it copies the skills from skills/ into ~/.claude/skills.
 #
-#   ./setup.sh                 asks: the essentials (essentials.txt), packs or every skill, then the always-on block
+#   ./setup.sh                 asks: the essentials (essentials.txt), the essentials plus packs, or every skill; then settings
+#   ./setup.sh --list          list the packs (role packs, then each domain and its parts) and how much of each is installed
 #   ./setup.sh --essentials    install only the essentials
-#   ./setup.sh --pack=ba,...   install the essentials plus the skills in packs/ba.txt and any other packs named
+#   ./setup.sh --pack=NAME,... install the essentials plus packs: a role pack (ba), a domain (marketing) or one part
+#                              of a domain (marketing/seo); --list names them all
+#   ./setup.sh --skill=NAME,...   also install single skills, by folder name
 #   ./setup.sh --all           install every skill (the choice when no one is there to answer)
 #   ./setup.sh --settings=essentials|all|none   which hooks from settings/ to turn on (asked when run by hand;
 #                              none when no one is there to answer). Change them later with settings/install.py.
@@ -19,7 +22,7 @@ set -e
 CLAUDE_DIR="$HOME/.claude"; SKILLS_DIR="$CLAUDE_DIR/skills"
 SETTINGS="$CLAUDE_DIR/settings.json"; CLAUDEMD="$CLAUDE_DIR/CLAUDE.md"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; SRC="$HERE/skills"
-WITH_MASSGEN=0; RULES=1; UNINSTALL=0; PICK=""; PACKS=""; SETS=""
+WITH_MASSGEN=0; RULES=1; UNINSTALL=0; PICK=""; PACKS=""; SETS=""; LIST=0; EXTRA=""
 
 for a in "$@"; do
   case "$a" in
@@ -29,8 +32,10 @@ for a in "$@"; do
     --essentials)   PICK=essentials ;;
     --all)          PICK=all ;;
     --pack=*)       PICK=pack; PACKS="${PACKS:+$PACKS,}${a#--pack=}" ;;
+    --skill=*)      EXTRA="${EXTRA:+$EXTRA,}${a#--skill=}"; [ "$PICK" = all ] || PICK=pack ;;
+    --list)         LIST=1 ;;
     --settings=*)   SETS="${a#--settings=}" ;;
-    -h|--help)      sed -n '2,16p' "$0"; exit 0 ;;
+    -h|--help)      awk 'NR > 1 && /^set -e$/ {exit} NR > 1' "$0"; exit 0 ;;
     *) echo "unknown flag: $a" >&2; exit 2 ;;
   esac
 done
@@ -41,6 +46,19 @@ for c in python3 python "py -3"; do
   if $c -c 'import sys; sys.exit(sys.version_info < (3, 6))' >/dev/null 2>&1; then PY="$c"; break; fi
 done
 [ -n "$PY" ] || { echo "ERROR: Python 3 not found (tried python3, python and py -3). Install it from python.org, then run this again." >&2; exit 1; }
+
+if [ "$LIST" = 1 ]; then
+  echo "Role packs: skills for one job, gathered from several domains (packs/<name>.txt)."
+  for f in "$HERE"/packs/*.txt; do
+    [ -f "$f" ] || continue
+    printf "  %-33s %s (%s skills)\n" "$(basename "$f" .txt)" "$(grep -m1 '^#' "$f" | sed 's/^#* *//')" "$(grep -cv '^#\|^[[:space:]]*$' "$f")"
+  done
+  echo
+  $PY "$SRC/skill-router/find.py" --packs "$SKILLS_DIR"
+  echo
+  echo "./setup.sh --pack=NAME,NAME adds packs to the essentials; ./setup.sh --all installs every skill."
+  exit 0
+fi
 
 if [ "$UNINSTALL" = 1 ]; then
   $PY - "$SETTINGS" "$CLAUDEMD" <<'PY'
@@ -71,12 +89,18 @@ if [ "$HERE" = "$SKILLS_DIR" ]; then
   echo "Clone the repo to a folder of its own and run ./setup.sh from there; UPDATE.md shows how to move an existing clone."
   exit 1
 else
+  PT="$SRC/skill-router/packs.tsv"
   np=$(ls "$HERE/packs" 2>/dev/null | sed -n 's/\.txt$//p' | tr '\n' ' ' | sed 's/ $//; s/ /, /g')
+  nd=$([ -f "$PT" ] && awk -F'\t' 'NR > 1 && index($1, "/") == 0 {printf "%s%s", (n++ ? ", " : ""), $1}' "$PT" || true)
   if [ -z "$PICK" ]; then
     if [ -t 0 ]; then
       ne=$(grep -cv '^#\|^$' "$HERE/essentials.txt"); na=$(ls -d "$SRC"/*/SKILL.md | wc -l | tr -d ' ')
       printf "Install the %s essentials (e) or all %s skills (a)? Skills cost almost no context until used.\n" "$ne" "$na"
-      [ -z "$np" ] || printf "To add packs to the essentials, type their names with commas between them (%s).\n" "$np"
+      if [ -n "$np$nd" ]; then
+        printf "To add packs to the essentials, type their names with commas between them.\n"
+        [ -z "$np" ] || printf "  Role packs: %s\n" "$np"
+        [ -z "$nd" ] || printf "  Domains: %s\n  Each domain's parts can go on their own, such as marketing/seo: ./setup.sh --list shows them.\n" "$nd"
+      fi
       printf "[e/a%s, default e] " "${np:+/pack names}"
       read -r ans || ans=""; ans="$(printf '%s' "$ans" | tr -d ' ')"
       case "$ans" in a|A|all) PICK=all ;; ""|e|E|essentials) PICK=essentials ;; *) PICK=pack; PACKS="$ans" ;; esac
@@ -84,19 +108,30 @@ else
       PICK=all
     fi
   fi
-  LISTS=("$HERE/essentials.txt"); SHOW="$PICK"
+  PICKED="$(mktemp)"; trap 'rm -f "$PICKED"' EXIT
+  grep -v '^#' "$HERE/essentials.txt" | tr -d '\r' > "$PICKED"; SHOW="$PICK"
   if [ "$PICK" = pack ]; then
-    IFS=',' read -r -a want <<< "$PACKS"; SHOW="essentials and ${PACKS//,/, }"
-    [ ${#want[@]} -gt 0 ] || { echo "--pack needs a pack name (packs: $np)" >&2; exit 2; }
+    IFS=',' read -r -a want <<< "$PACKS"; IFS=',' read -r -a one <<< "$EXTRA"
+    SHOW="essentials${PACKS:+ and ${PACKS//,/, }}${EXTRA:+ and ${EXTRA//,/, }}"
+    [ ${#want[@]} -gt 0 ] || [ ${#one[@]} -gt 0 ] || { echo "--pack and --skill need a name (see ./setup.sh --list)" >&2; exit 2; }
     for p in "${want[@]}"; do
-      f="$HERE/packs/$p.txt"
-      case "$p" in ""|*[!A-Za-z0-9_-]*) f="" ;; esac
-      [ -n "$f" ] && [ -f "$f" ] || { echo "unknown pack: '$p' (packs: $np)" >&2; exit 2; }
-      LISTS+=("$f")
+      case "$p" in ""|*[!A-Za-z0-9_/-]*|/*|*/|*//*) echo "unknown pack: '$p' (see ./setup.sh --list)" >&2; exit 2 ;; esac
+      if ls "$HERE/packs" 2>/dev/null | grep -qxF "$p.txt"; then
+        grep -v '^#' "$HERE/packs/$p.txt" | tr -d '\r' >> "$PICKED"
+      elif [ -f "$PT" ] && got=$(awk -F'\t' -v k="$p" 'NR > 1 && ($1 == k || index($1, k "/") == 1) {print $4; f = 1} END {exit !f}' "$PT"); then
+        printf '%s\n' "$got" | tr ' ' '\n' >> "$PICKED"
+      else
+        echo "unknown pack: '$p' (see ./setup.sh --list)" >&2; exit 2
+      fi
+    done
+    for s in "${one[@]}"; do
+      ok=1; case "$s" in ""|*[!A-Za-z0-9_.-]*|.*) ok=0 ;; esac
+      [ "$ok" = 1 ] && [ -f "$SRC/$s/SKILL.md" ] || { echo "unknown skill: '$s' (see the folder names in skills/)" >&2; exit 2; }
+      echo "$s" >> "$PICKED"
     done
   fi
   if [ "$PICK" != all ]; then  # a name with no folder in skills/ is a typo or a skill this copy lacks
-    for s in $(cat "${LISTS[@]}" | grep -v '^#' | tr -d '\r'); do [ -f "$SRC/$s/SKILL.md" ] || echo "    not in this repo, skipped: $s"; done
+    for s in $(grep -v '^[[:space:]]*$' "$PICKED" | sort -u); do [ -f "$SRC/$s/SKILL.md" ] || echo "    not in this repo, skipped: $s"; done
   fi
   echo "==> Copying skills ($SHOW) into $SKILLS_DIR ..."
   mkdir -p "$SKILLS_DIR"
@@ -104,34 +139,39 @@ else
   for d in "$SRC"/*/; do
     [ -f "${d}SKILL.md" ] || continue
     name="$(basename "$d")"
-    if [ "$PICK" != all ] && ! grep -qxF "$name" "${LISTS[@]}"; then continue; fi
+    if [ "$PICK" != all ] && ! grep -qxF "$name" "$PICKED"; then continue; fi
     rm -rf "${SKILLS_DIR:?}/$name"          # naming the destination avoids BSD cp's trailing-slash trap
     cp -R "$d" "$SKILLS_DIR/$name"
     n=$((n + 1))
   done
   echo "    copied $n skills."
+  [ ! -d "$SKILLS_DIR/skill-router" ] || printf '%s\n' "$HERE" > "$SKILLS_DIR/skill-router/source.txt"  # find.py names this clone's setup.sh for a missing pack
 fi
 
-# The router's catalog and index list the whole collection; keep only the skills installed here.
+# The router's catalog lists the whole collection (find.py tells installed skills from the rest); its index keeps only
+# the skills installed here, with the domains and subtopics that still hold one.
 $PY - "$SKILLS_DIR" <<'PY'
 import os, re, sys
 root = sys.argv[1]; r = os.path.join(root, "skill-router")
 have = {d for d in os.listdir(root) if os.path.isfile(os.path.join(root, d, "SKILL.md"))}
-cat = os.path.join(r, "catalog.tsv")
-if os.path.exists(cat):
-    rows = open(cat, encoding="utf-8").read().splitlines()
-    keep = rows[:1] + [x for x in rows[1:] if x.split("\t", 1)[0] in have]
-    if len(keep) != len(rows): open(cat, "w", encoding="utf-8").write("\n".join(keep) + "\n")
 idx = os.path.join(r, "INDEX.md")
 if os.path.exists(idx):
     t = open(idx, encoding="utf-8").read()
-    n = re.sub(r"^### ([^\n]+)\n.*?(?=^### |^## |\Z)", lambda m: m.group(0) if m.group(1).strip() in have else "", t, flags=re.S | re.M)
-    if n != t:
-        heads = {h: len(re.findall(r"^### ", body, flags=re.M)) for h, body in re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", n, flags=re.S | re.M)}
-        n = re.sub(r"^- (.+) \(\d+\)\n", lambda m: (f"- {m.group(1)} ({heads[m.group(1)]})\n" if heads[m.group(1)] else "") if m.group(1) in heads else m.group(0), n, flags=re.M)
-        n = re.sub(r"^## ([^\n]+)\n(?:\s*\n)*(?=^## |\Z)", lambda m: "" if heads.get(m.group(1)) == 0 else m.group(0), n, flags=re.M)
-        n = re.sub(r"^\d+ skills from", f"{len(have & set(re.findall(r'^### (.+)$', n, flags=re.M)))} skills from", n, count=1, flags=re.M)
-        open(idx, "w", encoding="utf-8").write(n)
+    blocks = re.split(r"(?m)^(?=#{2,4} )", t)
+    doms, dom, sub = [], None, None
+    for b in blocks[1:]:
+        lvl = len(b) - len(b.lstrip("#")); title = b.split("\n", 1)[0].lstrip("#").strip()
+        if lvl == 2 and title == "Contents": continue
+        if lvl == 2: dom = {"b": b, "t": title, "own": [], "subs": []}; doms.append(dom); sub = None
+        elif lvl == 3 and dom: sub = {"b": b, "t": title, "own": []}; dom["subs"].append(sub)
+        elif lvl == 4 and dom and title in have: (sub or dom)["own"].append(b)
+    size = lambda d: len(d["own"]) + sum(len(s["own"]) for s in d["subs"])
+    doms = [d for d in doms if size(d)]
+    contents = "## Contents\n" + "".join(f"- {d['t']} ({size(d)})\n" + "".join(f"  - {s['t']} ({len(s['own'])})\n" for s in d["subs"] if s["own"]) for d in doms) + "\n"
+    body = "".join(d["b"] + "".join(d["own"]) + "".join(s["b"] + "".join(s["own"]) for s in d["subs"] if s["own"]) for d in doms)
+    head = re.sub(r"^\d+ skills from", f"{sum(size(d) for d in doms)} skills from", blocks[0], count=1, flags=re.M)
+    n = head + contents + body
+    if n != t: open(idx, "w", encoding="utf-8").write(n)
 sk = os.path.join(r, "SKILL.md")
 if os.path.exists(sk):  # the router's description gives the number of on-demand skills; make it this install's
     od = sum(1 for d in have if re.search(r"^disable-model-invocation: true", open(os.path.join(root, d, "SKILL.md"), encoding="utf-8", errors="replace").read(), flags=re.M))
@@ -224,12 +264,13 @@ if [ -z "$SETS" ]; then
       case "$ans" in y|Y|yes) SETS=all ;; esac
     fi
   else
-    SETS=none
+    SETS=keep  # no terminal and no --settings: leave whatever an earlier run set
   fi
 fi
 case "$SETS" in
   essentials|all) echo "==> Turning on settings ($SETS) ..."; TUNEUP_PYTHON="$PY" $PY "$HERE/settings/install.py" on "$SETS" ;;
   none) echo "==> Settings left off. Turn them on any time: $PY settings/install.py on essentials" ;;
+  keep) echo "==> Settings unchanged. Turn them on any time: ./setup.sh --settings=essentials (or all)" ;;
   *) echo "unknown --settings value: $SETS (essentials, all or none)" >&2; exit 2 ;;
 esac
 

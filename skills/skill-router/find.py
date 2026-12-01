@@ -2,11 +2,13 @@
 """Search the on-demand skills by a task's key terms (catalog.tsv next to this file).
 
     python3 ~/.claude/skills/skill-router/find.py "DCF valuation of a listed bank"
+    python3 ~/.claude/skills/skill-router/find.py --packs     # the install packs, and how much of each is installed
 
-Prints the five closest skills and says when none fits well."""
+Prints the five closest installed skills, says when none fits well, and names the pack of a closer match that is not installed."""
 import math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)  # the skills folder, when this file sits in an install
 STOP = set("""a able about above account accounts across actually after again against ain all almost already alright also always am an and any anybody anyone anything are aren around as ask asks at bad based basically be because been before being below best better between big bit both but by came can case cases certain chat chats claude come comes coming couldn covering covers current currently day days did didn do does doesn doing don done down during e e.g each early easy eight either else end enough etc even ever every everyone everything example examples fact feel feels felt few first five for former four from full further g gave general get gets getting give given gives giving goes going gone good got great guess guidance guide hadn half handoff handover hard has hasn have haven having he help helps her here hers herself high him himself his hmm how i if in include includes including instead into is isn it its itself just keep keeping keeps kept kind knew know knows large last late later latter least less let lets level levels like literally little ll long look looked looking looks lot lots low made main make makes making many may maybe me mean means meant mentions mightn month months more most much must mustn my myself need needed needing needn needs neither never new next nine no nor not nothing now of off often okay old on once one only or other our ours ourselves out over own part particular parts per phrases please point points possible pretty previous probably provide provides put puts putting quite rather re real really recent recently right said same saw say says second see seem seemed seems seen sees session sessions seven several shan she short should shouldn simple six skill skills small so some somebody someone something sometimes soon sort start step steps still stuff such sure take taken takes taking task tasks tell tells ten than thank thanks that the their theirs them themselves then there these they thing things think thinks third this those thought three through time times to today token tokens told tomorrow too took tried tries trigger triggers try trying twice two uh um umm under until up use used user users uses using ve very via want wanted wanting wants was wasn way ways we week weeks well went were weren what when where whether which while who whole whom why will with within without won work wouldn yeah year years yes yesterday yet you your yours yourself yourselves""".split())
 SUFFIXES = (("ational", "ate"), ("ization", "ize"), ("isation", "ize"), ("ations", "ate"), ("ation", "ate"), ("ysis", "yze"),
             ("yses", "yze"), ("ytics", "yze"), ("ytic", "yze"), ("ies", "y"), ("ied", "y"), ("ing", ""), ("ers", "er"),
@@ -91,25 +93,72 @@ def rank(q, skills, idf, typed=frozenset()):
     return [(-score, name, m) for score, _, _, name, m in sorted(out, key=lambda x: x[:3])]
 
 
+def packs():
+    """[(key, title, description, skills)] from packs.tsv beside this file; [] without one."""
+    p = os.path.join(HERE, "packs.tsv")
+    if not os.path.isfile(p): return []
+    with open(p, encoding="utf-8") as f:
+        rows = [(l.rstrip("\n").split("\t") + ["", "", ""])[:4] for l in f.readlines()[1:] if l.strip()]
+    return [(k, t, d, s.split()) for k, t, d, s in rows]
+
+
+def installed(names):
+    """The skills with a folder beside the router; all of them when none has one, as when the catalog is read outside an install."""
+    have = {n for n in names if os.path.isfile(os.path.join(ROOT, n, "SKILL.md"))}
+    return have or set(names)
+
+
+def setup_cmd(keys):
+    """The command that adds these packs, from the clone that setup.sh noted in source.txt when there is one."""
+    src, flag = os.path.join(HERE, "source.txt"), "--pack=" + ",".join(keys)
+    clone = open(src, encoding="utf-8").read().strip() if os.path.isfile(src) else ""
+    if clone and os.path.isfile(os.path.join(clone, "setup.sh")): return 'bash "%s" %s' % (os.path.join(clone, "setup.sh"), flag)
+    return f"./setup.sh {flag} in a clone of https://github.com/dini-2000/claude-code-tuneup"
+
+
+def list_packs(root):
+    """Every pack in packs.tsv, with its size and how many of its skills have a folder in root."""
+    rows = packs()
+    if not rows: return print("No packs.tsv beside find.py.")
+    def size(names):
+        h = sum(os.path.isfile(os.path.join(root, n, "SKILL.md")) for n in names)
+        return f"{len(names)} skills" + (", all installed" if h == len(names) else f", {h} installed" if h else "")
+    print(f"Packs by domain. setup.sh --pack=<name> adds one to the essentials; a domain's pack holds all its parts. Installed means in {root.replace(os.path.expanduser('~'), '~', 1)}.")
+    for key, title, about, names in rows:
+        if "/" in key: print(f"    {key:<31} {title}: {about} ({size(names)})")
+        else: print(f"\n  {key:<33} {title}: {about} ({size([n for k, _, _, ns in rows if k.startswith(key + '/') for n in ns])})")
+
+
 def main():
+    if sys.argv[1:2] == ["--packs"]:
+        return list_packs(os.path.abspath(os.path.expanduser(sys.argv[2])) if len(sys.argv) > 2 else ROOT)
     query = " ".join(sys.argv[1:])
     skills, idf = load()
     q = grams(words(query)) | {t for t in joined(query) | acronyms(query) if t in idf}
-    if not q: sys.exit('usage: find.py "<key terms of the task>"')
+    if not q: sys.exit('usage: find.py "<key terms of the task>"   or   find.py --packs')
     typed = set(re.findall(r"[a-z0-9]+", query.lower())) | joined(query)
-    top = rank(q, skills, idf, typed)[:5]
-    if not top: return print("No skill shares a term with this task: none fits.")
-    unknown = max(idf.values())
-    weight = sum(idf.get(t, unknown) for t in q if " " not in t)
-    cover = sum(idf[t] for t in top[0][2] if " " not in t) / weight
-    print("Closest skills (read ~/.claude/skills/<name>/SKILL.md before using one):")
-    for score, name, m in top:
-        s = skills[name]
-        first = re.split(r"(?<=[.!?])\s", s["desc"], 1)[0][:150]
-        print(f"- {name}{' [' + s['flags'] + ']' if s['flags'] else ''}: {first}")
-    print(f"Best match covers {cover:.0%} of the terms." + (" Weak: no skill covers most of this task. Use one only if its method clearly helps; otherwise say none fits and carry on." if cover < 0.45 else ""))
+    ranked, have = rank(q, skills, idf, typed), installed(skills)
+    top = [r for r in ranked if r[1] in have][:5]
+    more = [r[1] for r in ranked if r[1] not in have and r[0] > (top[0][0] if top else 0)][:3]
+    if not top and not more: return print("No skill shares a term with this task: none fits.")
+    if top:
+        unknown = max(idf.values())
+        weight = sum(idf.get(t, unknown) for t in q if " " not in t)
+        cover = sum(idf[t] for t in top[0][2] if " " not in t) / weight
+        print("Closest skills (read ~/.claude/skills/<name>/SKILL.md before using one):")
+        for score, name, m in top:
+            s = skills[name]
+            first = re.split(r"(?<=[.!?])\s", s["desc"], 1)[0][:150]
+            print(f"- {name}{' [' + s['flags'] + ']' if s['flags'] else ''}: {first}")
+        print(f"Best match covers {cover:.0%} of the terms." + (" Weak: no skill covers most of this task. Use one only if its method clearly helps; otherwise say none fits and carry on." if cover < 0.45 else ""))
+    else:
+        print("No installed skill shares a term with this task.")
+    if more:
+        where = {n: k for k, _, _, names in packs() for n in names}
+        keys = list(dict.fromkeys(where[n] for n in more if n in where))
+        print("Not installed, but closer to this task: " + ", ".join(n + (f" (pack {where[n]})" if n in where else "") for n in more) + "."
+              + (f" To add {'that pack' if len(keys) == 1 else 'those packs'}, ask the user, then run: {setup_cmd(keys)}" if keys else ""))
     if FORMATS.search(query): print("File formats: use the skill in your own skill list for the file itself (docx, pdf, pptx, xlsx, or a tool for Google files); this search finds skills for the kind of work.")
-
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):  # a Windows pipe uses the ANSI code page, which cannot print some descriptions' arrows

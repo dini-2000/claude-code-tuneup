@@ -1,15 +1,23 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-  <img src="assets/hero-light.png" alt="Claude Code Tune-up. Everyday work, with checks that always run. Plain writing: a hook flags AI tells. Decks and docs: 60 themes, PDF and PPTX. Survives limits: saves before a cut-off. 596 skills, loaded only when needed.">
+  <img src="assets/hero-light.png" alt="Claude Code Tune-up. Claude Code for everyday work, tuned to yours. Tell Claude what you do and it installs the skills for that work, from 596 in 16 domains. Tuned to your work: 16 domains, 58 packs. Plain writing: a hook flags AI tells. Decks and docs: 60 themes, PDF and PPTX. Survives limits: saves before a cut-off.">
 </picture>
 
 # Claude Code Tune-up
 
-Skills, hooks and settings that set Claude Code up for documents, decks, research and code. Your work stays in plain files on your own computer, hooks run the same checks in every session, and 596 skills stay out of Claude's way until a task needs one.
+Claude Code is known as a coding tool, and it works as well for reports, decks, research and analysis. The tune-up sets it up for that everyday work. Tell Claude what you do and it installs the skills for your kind of work, from 596 in 16 domains. Hooks run the same checks in every session, your work stays in plain files on your own computer, and skills stay out of Claude's way until a task needs one.
 
 This is an independent project, not made by Anthropic. Its skills come from 20 open-source collections, this one among them, and each keeps its author's licence and credit (see [Credits](#credits)).
 
 ## Quick start
+
+Paste this into Claude Code (the terminal, the desktop app's Code tab or an IDE extension):
+
+```text
+Install the Claude Code Tune-up from https://github.com/dini-2000/claude-code-tuneup for my kind of work. Follow its INSTALL.md.
+```
+
+Claude asks what work you do, suggests the essentials plus the packs that fit, and runs the install once you agree. To do it yourself:
 
 ```bash
 git clone https://github.com/dini-2000/claude-code-tuneup.git
@@ -29,6 +37,15 @@ Claude Code works in a folder on your own computer, which suits a report, a deck
 - Scripts give the same result each run. A deck or a chart built from a script comes out the same way next week, so a fix stays fixed.
 - The outputs are real PDF, PowerPoint and Word files, made by tools on your machine. Claude can render each one to images and look at every page before you open it.
 - One setup in `~/.claude` serves the terminal, the desktop app's Code tab and the IDE extensions.
+
+## Tuned to your work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/packs-dark.png">
+  <img src="assets/packs-light.png" alt="Sixteen kinds of work with their skill counts: writing 24, design 23, marketing 78, sales 18, product 27, business analysis 7, leadership 59, finance 68, compliance 29, research 15, data 9, engineering 73, testing 15, DevOps 20, security 67, and AI agents and Claude Code 63.">
+</picture>
+
+The 596 skills sit in 16 domains and 58 packs, one pack per kind of task, such as `marketing/seo` or `finance/filings`. When Claude installs the tune-up, it asks what work you do and suggests the 29 essentials plus the packs that fit. Later, when a task calls for a skill you left out, the skill search names it and the pack that holds it, and Claude asks before adding that pack. `./setup.sh --list` prints the whole menu, and [packs/](packs/README.md) lists every skill in each pack.
 
 ## What you get
 
@@ -70,6 +87,13 @@ The skill also comes with two scripts for your AI to fit to your own folders: `h
 
 Claude Code lists the name of every installed skill and adds descriptions until they fill 1% of the context window, dropping the least-used first. The tune-up keeps six skills in that list. The other 590 stay out of it, and at the start of a substantive task skill-router's `find.py` ranks their descriptions against the task, so Claude reads a skill only when one fits.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/budget-dark.png">
+  <img src="assets/budget-light.png" alt="Bar chart in tokens: all 596 descriptions, about 60,000; room in the list, 1% of a 200,000-token window, 2,000; the tune-up's list of six skills, about 430.">
+</picture>
+
+The descriptions of all 596 skills come to 239,386 characters, about 60,000 tokens at four characters a token. One percent of a 200,000-token window is 2,000 tokens, so a plain folder of these skills would lose most of its descriptions ([Claude Code docs: Skills](https://code.claude.com/docs/en/skills)).
+
 ### Decks, documents and graphics
 
 <picture>
@@ -90,7 +114,7 @@ The decks-docs-graphics skill builds slide decks, paged documents and graphics i
 
 ## Install
 
-**New to the command line?** Open the Claude Code desktop app (the Code tab in the Claude app), paste this repo's link, https://github.com/dini-2000/claude-code-tuneup, and ask Claude to install it for you. Claude reads this page, asks whether you want the essentials, a pack or every skill, and runs the steps below, asking before each command.
+**New to the command line?** Open the Claude Code desktop app (the Code tab in the Claude app) and paste the line from [Quick start](#quick-start). Claude follows [INSTALL.md](INSTALL.md): it asks about your work, suggests the packs that fit and runs the steps below, asking before each command.
 
 To install it yourself, follow the steps for your computer. Every command on this page runs in Terminal on a Mac or in Git Bash on Windows.
 
@@ -122,8 +146,11 @@ cd claude-code-tuneup && ./setup.sh
 `setup.sh` asks two questions: the essentials (with any packs you name) or every skill, and which settings to turn on. It copies the skills into `~/.claude/skills` next to any you already have. To answer up front, pass flags:
 
 ```bash
+./setup.sh --list                                   # every pack, and how much of each is installed
 ./setup.sh --essentials --settings=essentials
-./setup.sh --pack=ba,technical-ba --settings=essentials
+./setup.sh --pack=marketing --settings=essentials   # a whole domain
+./setup.sh --pack=marketing/seo,finance/filings     # single packs, with commas between them
+./setup.sh --pack=ba --skill=copywriting            # a role pack plus one skill, by its folder name
 ./setup.sh --all --settings=all
 ```
 
@@ -138,7 +165,7 @@ python3 ~/.claude/skills/skill-router/find.py "make a slide deck"              #
 
 ### What `setup.sh` does
 
-- Copies the skills you chose into `~/.claude/skills`, and trims the skill index to match.
+- Copies the skills you chose into `~/.claude/skills` and trims the skill index to match. The catalog keeps the whole collection, so the skill search can name a pack that would fit a task, and Claude asks before adding it.
 - Writes a block into `~/.claude/CLAUDE.md` between markers: short writing rules, token-saving rules, and a pointer to the on-demand skills. `--no-rules` keeps only the pointer.
 - Turns on the settings you chose, after backing up `~/.claude/settings.json`, and copies their scripts to `~/.claude/hooks/claude-code-tuneup`.
 - Removes the per-prompt hooks that older copies added.
@@ -159,23 +186,44 @@ The list lives in [`essentials.txt`](essentials.txt). Edit it before running `se
 | Writing, research and documents | `stop-slop`, `deep-research`, `research-summarizer`, `doc-coauthoring` |
 | Extending Claude | `write-a-skill`, `mcp-builder` |
 
-The full install adds Decks, Docs and Graphics and skills for finance and market data, strategy and board advice, SEO and marketing, sales, product, business analysis, cloud and DevOps, security and compliance, design, data and more. [`skills/skill-router/INDEX.md`](skills/skill-router/INDEX.md) lists them all by area.
+The [packs](#packs) add the skills for one kind of work at a time, and the full install adds all 596, among them Decks, Docs and Graphics. [`skills/skill-router/INDEX.md`](skills/skill-router/INDEX.md) lists them all by domain and pack.
 
 ## Packs
 
-A pack adds the skills for one line of work to the essentials. Type pack names at `setup.sh`'s first question, with commas between them, or pass them as a flag:
+Every skill sits in one pack, and the packs group into 16 domains. A domain's name adds all of its packs, and `<domain>/<pack>` adds one of them. Type names at `setup.sh`'s first question, with commas between them, or pass them as a flag. Every install keeps the essentials.
 
 ```bash
-./setup.sh --pack=ba
-./setup.sh --pack=ba,technical-ba
+./setup.sh --pack=finance
+./setup.sh --pack=writing,design/ui
 ```
+
+| Domain | Packs (skills) | Total |
+|---|---|---|
+| [writing](packs/writing.md) | prose 11, decks 3, notes 10 | 24 |
+| [design](packs/design.md) | ui 12, graphics 7, video 4 | 23 |
+| [marketing](packs/marketing.md) | strategy 24, content 12, conversion 6, channels 8, seo 25, ai-search 3 | 78 |
+| [sales](packs/sales.md) | selling 13, customers 3, buying 2 | 18 |
+| [product](packs/product.md) | strategy 8, experiments 4, specs 6, delivery 9 | 27 |
+| [business-analysis](packs/business-analysis.md) | requirements 4, process 3 | 7 |
+| [leadership](packs/leadership.md) | advisors 18, reviews 14, board 4, strategy 23 | 59 |
+| [finance](packs/finance.md) | analysis 6, filings 14, earnings 13, market-data 33, trading 2 | 68 |
+| [compliance](packs/compliance.md) | security-privacy 10, ai 4, medical 13, legal 2 | 29 |
+| [research](packs/research.md) | desk 6, academic 4, interviews 3, teaching 2 | 15 |
+| [data](packs/data.md) | analysis 3, engineering 4, ml 2 | 9 |
+| [engineering](packs/engineering.md) | architecture 13, building 22, review 12, workflow 26 | 73 |
+| [testing](packs/testing.md) | browser 11, strategy 4 | 15 |
+| [devops](packs/devops.md) | cloud 7, delivery 4, reliability 9 | 20 |
+| [security](packs/security.md) | appsec 19, code-audit 25, fuzzing 14, blockchain 9 | 67 |
+| [ai](packs/ai.md) | agents 32, prompts 7, context 14, claude-code 10 | 63 |
+
+Each domain's page in [`packs/`](packs/README.md) lists its skills pack by pack. Two role packs gather the skills for one job from several domains:
 
 | Pack | Skills |
 |---|---|
 | `ba`: business analysis | `business-analyst-agent`, `requirements-elicitation`, `requirements-spec-review`, `product-manager-toolkit`, `agile-product-owner`, `process-mapper`, `business-operations-skills`, `senior-pm`, `challenge`, `rfp-responder`, `contract-and-proposal-writer`, `jira-expert`, `confluence-expert`, `atlassian-templates` |
 | `technical-ba`: specifications, APIs, data and architecture, meant to go with `ba` | `technical-spec-writer`, `spec-driven-workflow`, `code-to-prd`, `api-designer`, `api-and-interface-design`, `api-design-reviewer`, `database-designer`, `sql-database-assistant`, `data-quality-auditor`, `senior-architect` |
 
-Each pack is a text file in [`packs/`](packs/) with one skill folder per line. To make your own, add a file there named with letters, digits, hyphens or underscores, and `setup.sh` offers it by that name.
+Each role pack is a text file in [`packs/`](packs/) with one skill folder per line. To make your own, add a `.txt` file there named with letters, digits, hyphens or underscores, and `setup.sh` takes it by that name.
 
 ## Decks, Docs and Graphics
 
