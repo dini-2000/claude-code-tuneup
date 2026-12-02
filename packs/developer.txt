@@ -1,0 +1,25 @@
+# Software development: plan, build, test and review code.
+# `./setup.sh --pack=developer` installs these on top of the essentials; the engineering domain adds more.
+# One skill folder per line; lines starting with # are ignored.
+
+# Plan and build
+brainstorming
+writing-plans
+executing-plans
+subagent-driven-development
+using-git-worktrees
+test-driven-development
+finishing-a-development-branch
+
+# Review and fix
+requesting-code-review
+receiving-code-review
+code-reviewer
+karpathy-coder
+focused-fix
+codebase-onboarding
+
+# Front end, testing and tools
+frontend-design
+webapp-testing
+mcp-builder

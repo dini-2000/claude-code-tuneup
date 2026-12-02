@@ -1,11 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-  <img src="assets/hero-light.png" alt="Claude Code Tune-up. Claude Code for everyday work, tuned to yours. Tell Claude what you do and it installs the skills for that work, from 596 in 16 domains. Tuned to your work: 16 domains, 58 packs. Plain writing: a hook flags AI tells. Decks and docs: 60 themes, PDF and PPTX. Survives limits: saves before a cut-off.">
+  <img src="assets/hero-light.png" alt="Claude Code Tune-up. Claude Code for everyday work, tuned to yours. Tell Claude what you do and it installs the skills for that work, from 596 in 16 domains. All 596 indexed: a search finds the right one. Plain writing: a hook flags AI tells. Decks and docs: 60 themes, PDF and PPTX. Survives limits: saves before a cut-off. 596 skills, 16 domains, 58 packs.">
 </picture>
 
 # Claude Code Tune-up
 
-Claude Code is known as a coding tool, and it works as well for reports, decks, research and analysis. The tune-up sets it up for that everyday work. Tell Claude what you do and it installs the skills for your kind of work, from 596 in 16 domains. Hooks run the same checks in every session, your work stays in plain files on your own computer, and skills stay out of Claude's way until a task needs one.
+Claude Code is known as a coding tool, and it works as well for reports, decks, research and analysis. The tune-up sets it up for that everyday work. Tell Claude what you do and it installs 13 essentials that any work uses, plus the skills for your kind of work, from 596 in 16 domains. Every skill is indexed on your computer, so a search of about 200 tokens finds the right one for each task. Hooks run the same checks in every session, and your work stays in plain files on your own computer.
 
 This is an independent project, not made by Anthropic. Its skills come from 20 open-source collections, this one among them, and each keeps its author's licence and credit (see [Credits](#credits)).
 
@@ -25,18 +25,25 @@ cd claude-code-tuneup
 ./setup.sh
 ```
 
-`setup.sh` asks whether to install the 29 essentials (with any of the [packs](#packs) added) or all 596 skills, and which settings to turn on. Restart Claude Code afterwards. [Install](#install) covers Windows and the desktop app.
+`setup.sh` asks whether to install the 13 essentials (with any of the [packs](#packs) added) or all 596 skills, and which settings to turn on. Restart Claude Code afterwards. [Install](#install) covers Windows and the desktop app.
 
-## Why Claude Code for everyday work
+## How it works
 
-Claude Code works in a folder on your own computer, which suits a report, a deck or a research project as well as it suits code.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.png">
+  <img src="assets/flow-light.png" alt="How it works, in three steps. One, tell Claude your work: you say you run marketing for a small software company, and Claude offers the 13 essentials plus the marketing domain, 78 skills. Two, it installs what fits: 13 essentials plus 78 marketing skills, 91 installed, 7 always on and 84 on call. Three, each task finds its skill: a search for writing copy for a pricing page puts copywriting first, then copy-editing, with the best match covering 100% of the terms, and Claude reads copywriting and follows it. Below: left a skill out? The search still knows all 596, names the pack that holds it, and Claude asks before adding it.">
+</picture>
 
-- Your work is a folder of plain files: drafts, sources, the scripts that build each output, and notes. Any editor opens them, git keeps their history, and your usual backup covers them.
-- Any session can pick up the work. A `CLAUDE.md` in each project says what the work is, what was decided and how to rebuild it, and `IN PROGRESS.md` says where the current task stands. A new session, a second account or another AI tool reads the same files and carries on.
-- Hooks run whether or not Claude remembers a rule. Claude Code runs them at set points, such as before a command or after a file is saved, so a check happens every time.
-- Scripts give the same result each run. A deck or a chart built from a script comes out the same way next week, so a fix stays fixed.
-- The outputs are real PDF, PowerPoint and Word files, made by tools on your machine. Claude can render each one to images and look at every page before you open it.
-- One setup in `~/.claude` serves the terminal, the desktop app's Code tab and the IDE extensions.
+The numbers come from a real install. The marketer gets 91 skills: the 13 essentials and the 78 in the marketing domain. Seven sit in Claude's skill list in every session, the six always-on essentials plus `copywriting`, which the marketing content pack keeps on. The other 84 cost no context until a task calls for one, and step 3 is the search's actual output for that task.
+
+## The essentials
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/essentials-dark.png">
+  <img src="assets/essentials-light.png" alt="The essentials, in every install: 13 skills that any kind of work uses. Always on, in Claude's skill list every session, about 430 tokens: skill-router finds the right skill for each task; stop-slop takes AI tells out of writing; verification-before-completion checks work before calling it done; systematic-debugging finds the cause before fixing a bug; context-optimization keeps context lean so limits last; routine lowers effort for mechanical steps. Packs can add one each, such as copywriting with marketing/content. On call, loaded when a task needs one, no context until used: grill-me questions a plan until it holds up; deep-research researches across many sources; research-summarizer summarizes papers and reports; doc-coauthoring drafts documents with you; agent-handover keeps long work resumable; context-audit trims what loads every session; write-a-skill turns a workflow into a skill. Packs add the skills for your kind of work, on call like these seven.">
+</picture>
+
+Every install starts with these 13. The six always-on skills sit in Claude's skill list, so Claude uses them without a search. The seven on call cost no context until a task needs one, and you can run any of them as `/name`. If you write code, add the `developer` pack, 16 skills for planning, building, reviewing and testing code. To change what the essentials hold, edit [`essentials.txt`](essentials.txt) before running `setup.sh`.
 
 ## Tuned to your work
 
@@ -45,7 +52,18 @@ Claude Code works in a folder on your own computer, which suits a report, a deck
   <img src="assets/packs-light.png" alt="Sixteen kinds of work with their skill counts: writing 24, design 23, marketing 78, sales 18, product 27, business analysis 7, leadership 59, finance 68, compliance 29, research 15, data 9, engineering 73, testing 15, DevOps 20, security 67, and AI agents and Claude Code 63.">
 </picture>
 
-The 596 skills sit in 16 domains and 58 packs, one pack per kind of task, such as `marketing/seo` or `finance/filings`. When Claude installs the tune-up, it asks what work you do and suggests the 29 essentials plus the packs that fit. Later, when a task calls for a skill you left out, the skill search names it and the pack that holds it, and Claude asks before adding that pack. `./setup.sh --list` prints the whole menu, and [packs/](packs/README.md) lists every skill in each pack.
+The 596 skills sit in 16 domains and 58 packs, one pack per kind of task, such as `marketing/seo` or `finance/filings`. Three role packs gather the skills for one job from several domains: `developer` for people who write code, `ba` for business analysts and `technical-ba` to go with it. When Claude installs the tune-up, it asks what work you do and suggests the 13 essentials plus the packs that fit. `./setup.sh --list` prints the whole menu, and [packs/](packs/README.md) lists every skill in each pack.
+
+Some packs also keep one skill always on, because their work needs it in the middle of a task or in a quick follow-up, where Claude doesn't search. `marketing/content` keeps `copywriting` on, for instance, and `developer` keeps `test-driven-development` on. Each adds about 20 to 200 tokens, so the essentials and two packs keep at most eight skills in Claude's list, under 1,000 tokens. [`always-on.txt`](always-on.txt) holds the list.
+
+## Every skill within reach
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/search-dark.png">
+  <img src="assets/search-light.png" alt="All 596 skills indexed, each one a search away. Claude's skill list holds only the always-on skills; the rest wait in an index on your disk, which costs nothing until a task starts and Claude searches it. Left, installed, so Claude loads it, on a marketing install: a search for writing copy for a pricing page lists copywriting, then copy-editing, and the best match covers 100% of the terms. Right, not installed, so Claude asks first, on the same install: a search for preparing for a SOC 2 audit finds a best match covering only 14% of the terms and names soc2-compliance, in the compliance/security-privacy pack, as closer, with the setup command to run once the user agrees. Below, what it costs: about 1,100 tokens a session, plus about 200 for each search. The index costs 0 tokens until searched, each search about 200, the six always-on skills about 430 and the CLAUDE.md rules about 650.">
+</picture>
+
+At the start of each substantive task, such as research, an analysis, a document or a build, Claude runs one search with three to six key terms. The search ranks the skill index on your computer in about a tenth of a second and prints the closest installed skills, and Claude reads the one that fits. When a skill you didn't install fits better, the search names it and its pack, and Claude asks you before adding the pack. Follow-ups, quick questions and chores skip the search. [How the skill search works](#how-the-skill-search-works) has the details.
 
 ## What you get
 
@@ -78,22 +96,6 @@ The agent-handover skill sets out these files, when to update them and how a fre
 
 The skill also comes with two scripts for your AI to fit to your own folders: `handover.py` shows every project's unfinished work at the start of each session and points a session that follows a `/clear` at the right files, and `backup.py` keeps the workspace in a private git repository, checking for secrets before each commit. [The setup guide](skills/agent-handover/setup.md) takes your AI through it step by step.
 
-### 596 skills, 6 in Claude's list
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.png">
-  <img src="assets/skills-light.png" alt="Left: a plain folder of skills puts all 596 names in Claude's list, most without descriptions. Right: the tune-up lists six skills in full, and find.py ranks the other 590 for each task.">
-</picture>
-
-Claude Code lists the name of every installed skill and adds descriptions until they fill 1% of the context window, dropping the least-used first. The tune-up keeps six skills in that list. The other 590 stay out of it, and at the start of a substantive task skill-router's `find.py` ranks their descriptions against the task, so Claude reads a skill only when one fits.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/budget-dark.png">
-  <img src="assets/budget-light.png" alt="Bar chart in tokens: all 596 descriptions, about 60,000; room in the list, 1% of a 200,000-token window, 2,000; the tune-up's list of six skills, about 430.">
-</picture>
-
-The descriptions of all 596 skills come to 239,386 characters, about 60,000 tokens at four characters a token. One percent of a 200,000-token window is 2,000 tokens, so a plain folder of these skills would lose most of its descriptions ([Claude Code docs: Skills](https://code.claude.com/docs/en/skills)).
-
 ### Decks, documents and graphics
 
 <picture>
@@ -103,12 +105,36 @@ The descriptions of all 596 skills come to 239,386 characters, about 60,000 toke
 
 The decks-docs-graphics skill builds slide decks, paged documents and graphics in 60 themes, or in one made from your own logo or brand guide. A deck comes as one HTML file with PDF and PowerPoint copies, a document as a PDF with an optional Word copy, and a graphic as PNG, JPG or a print PDF. [More on the kit](#decks-docs-and-graphics).
 
+## Claude Code or Cowork?
+
+If you use Cowork, Claude Code runs the same kind of agent. Anthropic says Cowork "uses the same agentic architecture that powers Claude Code, with no terminal required" ([Cowork guide](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)). Claude Code lets you shape that agent and decide what it spends, through files on your own computer. Its docs describe these controls, and the tune-up uses each one:
+
+| Control | What Claude Code's docs say | What the tune-up does with it |
+|---|---|---|
+| [`CLAUDE.md`](https://code.claude.com/docs/en/features-overview) | Loaded into every conversation, and set for all your work, for one project or by an admin | Adds about 650 tokens of working rules, such as searching for the right skill before a task and keeping tool output small |
+| [Hooks](https://code.claude.com/docs/en/hooks) | Run a script, an HTTP request, a prompt or a subagent on more than 30 events, such as a session starting, a tool about to run or a chat about to compact. The docs [recommend a hook](https://code.claude.com/docs/en/features-overview) for any rule that can't be skipped | Runs the checks you pick at install: plain writing and a progress save before a limit, plus optional checks on dictated prompts, security mistakes and downloads |
+| [Skill loading](https://code.claude.com/docs/en/skills) | With `disable-model-invocation: true`, a skill's description stays out of Claude's context | Keeps 6 essentials always on (a pack can add one more) and the rest on call, found by a search of about 200 tokens |
+| [Effort](https://code.claude.com/docs/en/skills) | A skill's `effort` field sets Claude's effort level until the turn ends | `routine` drops effort to medium once only mechanical steps are left |
+
+The docs describe more ways to shape Claude Code and keep it lean, such as rules that load only for matching files, subagents that work in their own context and hand back a summary, output styles and plugins ([features](https://code.claude.com/docs/en/features-overview)), and permission rules ([settings](https://code.claude.com/docs/en/settings)). Claude Code runs in the terminal, the desktop app, VS Code, JetBrains IDEs, the web and CI pipelines, on macOS, Linux and Windows ([overview](https://code.claude.com/docs/en/overview)).
+
+Claude Code also works in a folder on your own computer, which suits a report, a deck or a research project as well as it suits code.
+
+- Your work is a folder of plain files: drafts, sources, the scripts that build each output, and notes. Any editor opens them, git keeps their history, and your usual backup covers them.
+- Any session can pick up the work. A `CLAUDE.md` in each project says what the work is, what was decided and how to rebuild it, and `IN PROGRESS.md` says where the current task stands. A new session, a second account or another AI tool reads the same files and carries on.
+- Scripts give the same result each run. A deck or a chart built from a script comes out the same way next week, so a fix stays fixed.
+- The outputs are real PDF, PowerPoint and Word files, made by tools on your machine. Claude can render each one to images and look at every page before you open it.
+
+Cowork suits you if you'd rather start without setting anything up. It runs in the Claude app on the web, desktop and mobile, and runs its tasks in an isolated environment on Anthropic's servers ([Cowork guide](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)). Its projects keep their own instructions, memory and scheduled tasks ([projects](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork)), and its plugins bundle skills, connectors and sub-agents ([Cowork guide](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)). On Team and Enterprise plans, admins can control tool permissions by department ([Cowork page](https://claude.com/product/cowork)). The tune-up's rules, hooks and skills live in `~/.claude`, so they apply where Claude Code runs on your computer: the terminal, the desktop app's Code tab and the IDE extensions.
+
+<sub>Checked against Anthropic's pages on 2 December 2026. Both products change often, so the linked pages have the latest.</sub>
+
 ## Spend less of your limit
 
-- `routine` drops Claude's effort to medium for the rest of a turn once only mechanical steps are left, such as notes, renames and commits. It is one of the six skills in Claude's list, so Claude calls it without being asked.
+- `routine` drops Claude's effort to medium for the rest of a turn once only mechanical steps are left, such as notes, renames and commits. It is one of the six always-on skills, so Claude calls it without being asked.
 - `context-audit` measures what loads into every session (`CLAUDE.md` files, the memory index, connectors and their tools), moves history to `NOTES.md` word for word, shortens the memory index and suggests connectors to turn off. Ask for it when chats compact early or use up limits fast.
 - The `CLAUDE.md` block asks Claude to search before reading, read only the part of a large file it needs and keep tool output small.
-- The tune-up itself costs about 1,100 tokens a session: about 430 for the six listed skills and about 650 for the `CLAUDE.md` block. The stop-slop setting adds about 400 at session start and about 100 on each prompt that asks for writing, and a skill search costs about 200 per task.
+- The tune-up itself costs about 1,100 tokens a session: about 430 for the six always-on skills and about 650 for the `CLAUDE.md` block. A pack's always-on skill adds about 20 to 200 tokens, the stop-slop setting about 400 at session start and about 100 on each prompt that asks for writing, and a skill search about 200 per task.
 
 ---
 
@@ -148,6 +174,7 @@ cd claude-code-tuneup && ./setup.sh
 ```bash
 ./setup.sh --list                                   # every pack, and how much of each is installed
 ./setup.sh --essentials --settings=essentials
+./setup.sh --pack=developer --settings=essentials   # the essentials plus the coding skills
 ./setup.sh --pack=marketing --settings=essentials   # a whole domain
 ./setup.sh --pack=marketing/seo,finance/filings     # single packs, with commas between them
 ./setup.sh --pack=ba --skill=copywriting            # a role pack plus one skill, by its folder name
@@ -159,34 +186,20 @@ Already running an older copy of this collection? Follow [UPDATE.md](UPDATE.md):
 Restart Claude Code, then check that the skill search works:
 
 ```bash
-python3 ~/.claude/skills/skill-router/find.py "write an implementation plan"   # writing-plans first
-python3 ~/.claude/skills/skill-router/find.py "make a slide deck"              # decks-docs-graphics first (full install)
+python3 ~/.claude/skills/skill-router/find.py "summarize a research paper"   # research-summarizer first
+python3 ~/.claude/skills/skill-router/find.py "make a slide deck"            # decks-docs-graphics, installed or named with its pack
 ```
 
 ### What `setup.sh` does
 
 - Copies the skills you chose into `~/.claude/skills` and trims the skill index to match. The catalog keeps the whole collection, so the skill search can name a pack that would fit a task, and Claude asks before adding it.
+- Keeps the always-on skill of each pack you install in Claude's skill list (the pairs are in `always-on.txt`) and records it in `~/.claude/tuneup-always-on.txt`. To put that skill back on call, change its `on` to `off` there and run `setup.sh` again; updates keep the choice.
 - Writes a block into `~/.claude/CLAUDE.md` between markers: short writing rules, token-saving rules, and a pointer to the on-demand skills. `--no-rules` keeps only the pointer.
 - Turns on the settings you chose, after backing up `~/.claude/settings.json`, and copies their scripts to `~/.claude/hooks/claude-code-tuneup`.
 - Removes the per-prompt hooks that older copies added.
 - Downloads nothing. `--with-massgen` is the one optional extra; `--uninstall` removes the block and the hooks.
 
 ---
-
-## The essentials
-
-The list lives in [`essentials.txt`](essentials.txt). Edit it before running `setup.sh` to change what the essentials hold.
-
-| Area | Skills |
-|---|---|
-| Finding skills, usage and handovers | `skill-router`, `context-optimization`, `routine`, `context-audit`, `agent-handover` |
-| Planning and building | `brainstorming`, `grill-me`, `writing-plans`, `executing-plans`, `subagent-driven-development`, `using-git-worktrees`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`, `finishing-a-development-branch` |
-| Code quality | `karpathy-coder`, `code-reviewer`, `focused-fix`, `codebase-onboarding` |
-| Front end and testing | `frontend-design`, `webapp-testing` |
-| Writing, research and documents | `stop-slop`, `deep-research`, `research-summarizer`, `doc-coauthoring` |
-| Extending Claude | `write-a-skill`, `mcp-builder` |
-
-The [packs](#packs) add the skills for one kind of work at a time, and the full install adds all 596, among them Decks, Docs and Graphics. [`skills/skill-router/INDEX.md`](skills/skill-router/INDEX.md) lists them all by domain and pack.
 
 ## Packs
 
@@ -216,14 +229,17 @@ Every skill sits in one pack, and the packs group into 16 domains. A domain's na
 | [security](packs/security.md) | appsec 19, code-audit 25, fuzzing 14, blockchain 9 | 67 |
 | [ai](packs/ai.md) | agents 32, prompts 7, context 14, claude-code 10 | 63 |
 
-Each domain's page in [`packs/`](packs/README.md) lists its skills pack by pack. Two role packs gather the skills for one job from several domains:
+Each domain's page in [`packs/`](packs/README.md) lists its skills pack by pack. Three role packs gather the skills for one job from several domains:
 
 | Pack | Skills |
 |---|---|
+| `developer`: planning, building, reviewing and testing code | `brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`, `using-git-worktrees`, `test-driven-development`, `finishing-a-development-branch`, `requesting-code-review`, `receiving-code-review`, `code-reviewer`, `karpathy-coder`, `focused-fix`, `codebase-onboarding`, `frontend-design`, `webapp-testing`, `mcp-builder` |
 | `ba`: business analysis | `business-analyst-agent`, `requirements-elicitation`, `requirements-spec-review`, `product-manager-toolkit`, `agile-product-owner`, `process-mapper`, `business-operations-skills`, `senior-pm`, `challenge`, `rfp-responder`, `contract-and-proposal-writer`, `jira-expert`, `confluence-expert`, `atlassian-templates` |
 | `technical-ba`: specifications, APIs, data and architecture, meant to go with `ba` | `technical-spec-writer`, `spec-driven-workflow`, `code-to-prd`, `api-designer`, `api-and-interface-design`, `api-design-reviewer`, `database-designer`, `sql-database-assistant`, `data-quality-auditor`, `senior-architect` |
 
 Each role pack is a text file in [`packs/`](packs/) with one skill folder per line. To make your own, add a `.txt` file there named with letters, digits, hyphens or underscores, and `setup.sh` takes it by that name.
+
+Some packs keep one skill always on, as [Tuned to your work](#tuned-to-your-work) explains, and [packs/README.md](packs/README.md#always-on-by-pack) lists them. The full install adds all 596 skills, among them Decks, Docs and Graphics, and [`skills/skill-router/INDEX.md`](skills/skill-router/INDEX.md) lists them all by domain and pack.
 
 ## Decks, Docs and Graphics
 
@@ -247,15 +263,15 @@ Hooks that run in every session. [`settings/README.md`](settings/README.md) expl
 
 ## How the skill search works
 
-Claude Code puts every installed skill's name in Claude's context, with as many descriptions as fit in 1% of the context window; when they don't all fit, it drops the descriptions of the skills used least ([Claude Code docs](https://code.claude.com/docs/en/skills)). In a plain folder of 596 skills, most would show as bare names, which give Claude little to choose by. The tune-up works the other way round.
+Claude Code puts every installed skill's name in Claude's context, with as many descriptions as fit in 1% of the context window; when they don't all fit, it drops the descriptions of the skills used least ([Claude Code docs](https://code.claude.com/docs/en/skills)). The descriptions of all 596 skills come to about 239,000 characters, about 60,000 tokens at four characters a token, while 1% of a 200,000-token window is 2,000 tokens. So in a plain folder of these skills, most would show as bare names, which give Claude little to choose by. The tune-up works the other way round.
 
-**1. Six skills in Claude's list.** `skill-router`, `stop-slop`, `context-optimization`, `systematic-debugging`, `verification-before-completion` and `routine` keep their names and descriptions in the list, about 430 tokens in all. The other 590 carry `disable-model-invocation: true`, which takes a skill out of Claude's context altogether; you can still run any of them as `/name`. The `CLAUDE.md` block adds about 650 tokens of writing and token rules that apply to every reply, and the rule for the skill search below.
+**1. A short list of always-on skills.** `skill-router`, `stop-slop`, `context-optimization`, `systematic-debugging`, `verification-before-completion` and `routine` keep their names and descriptions in the list, about 430 tokens in all, and some packs add one skill each. Every other skill carries `disable-model-invocation: true`, which takes it out of Claude's context altogether; you can still run any of them as `/name`. The `CLAUDE.md` block adds about 650 tokens of writing and token rules that apply to every reply, and the rule for the skill search below.
 
 **2. A brief search per task, about 200 tokens.** At the start of a substantive task (research, analysis, a document, deck or build), the block asks Claude to run `skill-router/find.py` with three to six key terms, batched with its first tool calls. The script ranks the catalog on your machine in about a tenth of a second and prints the five closest skills and how much of the task the best one covers. It knows 32 common work acronyms, such as BRD, FRS, UAT and RFP, in both forms, so "review an FRS" also finds a skill whose description says "functional requirements specification". Below 45% it says no skill covers the task, and Claude carries on without one unless a skill's method clearly helps. Follow-ups, quick questions and chores skip the search.
 
 **3. The index, read only when needed.** `skill-router/catalog.tsv` holds one line per skill, for `find.py` to rank and for grep. `skill-router/INDEX.md` groups the skills by area and lists each one's section headings.
 
-To put a skill in Claude's list for good, delete the `disable-model-invocation: true` line from its `SKILL.md`. Keep that set small, since each listed skill costs context in every session.
+To put another skill in Claude's list, delete the `disable-model-invocation: true` line from its `SKILL.md` in `~/.claude/skills`. `setup.sh` copies skills afresh, so do it again after an update. Keep that set small, since each listed skill costs context in every session.
 
 ---
 
@@ -275,7 +291,7 @@ To put a skill in Claude's list for good, delete the `disable-model-invocation: 
 - **`stop-slop` completed** with its reference files and MIT licence from `hardikpandya/stop-slop`, plus one fix: an example used an em dash, which the skill itself bans.
 - **9 Playwright commands renamed** `pw-*`, since `init` and `review` would otherwise replace `/init` and `/review`.
 - **Frontmatter repaired.** 12 descriptions held an unquoted `": "`, which is invalid YAML, and Claude Code ends frontmatter at the first `---` even inside a quoted value. The build quotes the first and refuses to ship the second.
-- **`disable-model-invocation: true`** on every skill except the six in Claude's list, and cross-references rewritten for the renamed commands.
+- **`disable-model-invocation: true`** on every skill except the six always-on essentials (`setup.sh` takes it off the always-on skill of each pack you install), and cross-references rewritten for the renamed commands.
 
 ### Good to know
 
@@ -322,7 +338,7 @@ for d in skills/*/; do rm -rf "$HOME/.claude/skills/$(basename "$d")"; done
 rm -rf ~/.claude/hooks/claude-code-tuneup ~/.claude/hooks/claude-toolbox
 ```
 
-Run these from the clone. The first line removes the `CLAUDE.md` block and the settings' hook entries. The second removes each skill this repo installed and leaves skills of your own in place. The third removes the hook scripts, including the folder that copies from before the rename used.
+Run these from the clone. The first line removes the `CLAUDE.md` block, the settings' hook entries and `~/.claude/tuneup-always-on.txt`. The second removes each skill this repo installed and leaves skills of your own in place. The third removes the hook scripts, including the folder that copies from before the rename used.
 
 ## Credits
 
@@ -334,4 +350,4 @@ Some skills in those collections adapt other people's work, and their `SKILL.md`
 
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) gives each source's licence text and the commits the files came from. Trail of Bits' skills are under CC BY-SA 4.0, so the adapted copies here stay under that licence. Check a source's licence before you redistribute its work.
 
-The tune-up's own work is under the MIT licence in [LICENSE](LICENSE): `setup.sh`, `essentials.txt` and the pack lists in `packs/`, the `skill-router` search, the `routine`, `context-audit`, `agent-handover` and `requirements-spec-review` skills, the build scripts in `_build/`, the settings in `settings/` and the images in `assets/`. The settings are the download guard (`download_guard.py`, with the `safe_get.py` downloader and the `screen.py` checks), save-before-limit, the dictation check and the stop-slop hooks, which apply the rules from `hardikpandya/stop-slop`. Decks, Docs and Graphics' own code, themes and samples are under the same licence; the fonts, icons and libraries it holds, and the open themes it adapts, keep their own licences, listed in its README and in THIRD_PARTY_NOTICES.md.
+The tune-up's own work is under the MIT licence in [LICENSE](LICENSE): `setup.sh`, `essentials.txt`, `always-on.txt` and the pack lists in `packs/`, the `skill-router` search, the `routine`, `context-audit`, `agent-handover` and `requirements-spec-review` skills, the build scripts in `_build/`, the settings in `settings/` and the images in `assets/`. The settings are the download guard (`download_guard.py`, with the `safe_get.py` downloader and the `screen.py` checks), save-before-limit, the dictation check and the stop-slop hooks, which apply the rules from `hardikpandya/stop-slop`. Decks, Docs and Graphics' own code, themes and samples are under the same licence; the fonts, icons and libraries it holds, and the open themes it adapts, keep their own licences, listed in its README and in THIRD_PARTY_NOTICES.md.

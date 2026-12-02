@@ -28,4 +28,23 @@ A role pack gathers skills from several domains for one job. Each is a text file
 | Pack | For | Skills |
 |---|---|---|
 | [`ba`](ba.txt) | Business analysis: requirements, process, backlog and proposal work. | 14 |
+| [`developer`](developer.txt) | Software development: plan, build, test and review code. | 16 |
 | [`technical-ba`](technical-ba.txt) | Technical business analysis: specifications, APIs, data and architecture. | 10 |
+
+## Always on by pack
+
+Most skills stay on demand: the skill search finds each one when a task needs it. Some packs also put one skill in Claude's skill list, for work that needs it in the middle of a task or in a quick follow-up, when Claude doesn't search. Each adds about 20 to 200 tokens a session. [`always-on.txt`](../always-on.txt) holds the list, and `setup.sh` keeps yours in `~/.claude/tuneup-always-on.txt`: change a skill's `on` to `off` there and rerun `setup.sh` to put it back on demand, and updates keep that choice.
+
+| Pack | Kept in Claude's skill list |
+|---|---|
+| `developer` | [`test-driven-development`](../skills/test-driven-development/SKILL.md) |
+| `engineering/workflow` | [`test-driven-development`](../skills/test-driven-development/SKILL.md) |
+| `ba` | [`requirements-elicitation`](../skills/requirements-elicitation/SKILL.md) |
+| `business-analysis/requirements` | [`requirements-elicitation`](../skills/requirements-elicitation/SKILL.md) |
+| `design/ui` | [`frontend-design`](../skills/frontend-design/SKILL.md) |
+| `writing/notes` | [`obsidian-markdown`](../skills/obsidian-markdown/SKILL.md) |
+| `marketing/content` | [`copywriting`](../skills/copywriting/SKILL.md) |
+| `sales/selling` | [`cold-email`](../skills/cold-email/SKILL.md) |
+| `finance/analysis` | [`financial-analyst`](../skills/financial-analyst/SKILL.md) |
+| `data/analysis` | [`statistical-analyst`](../skills/statistical-analyst/SKILL.md) |
+| `testing/browser` | [`webapp-testing`](../skills/webapp-testing/SKILL.md) |

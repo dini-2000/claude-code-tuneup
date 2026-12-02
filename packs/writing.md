@@ -32,7 +32,7 @@ Plain writing, decks and documents, notes: 24 skills in 3 packs. `./setup.sh --p
 
 ## Notes, inbox and knowledge bases
 
-`./setup.sh --pack=writing/notes` adds 10 skills: Obsidian, web clipping, inbox and personal wikis.
+`./setup.sh --pack=writing/notes` adds 10 skills: Obsidian, web clipping, inbox and personal wikis. It also puts `obsidian-markdown` in Claude's skill list, so Claude can use it mid-task without a search.
 
 | Skill | What it does |
 |---|---|

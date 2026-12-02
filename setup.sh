@@ -7,13 +7,14 @@
 #   ./setup.sh --essentials    install only the essentials
 #   ./setup.sh --pack=NAME,... install the essentials plus packs: a role pack (ba), a domain (marketing) or one part
 #                              of a domain (marketing/seo); --list names them all
+#                              A pack can also put a skill its work calls on mid-task in Claude's skill list (always-on.txt).
 #   ./setup.sh --skill=NAME,...   also install single skills, by folder name
 #   ./setup.sh --all           install every skill (the choice when no one is there to answer)
 #   ./setup.sh --settings=essentials|all|none   which hooks from settings/ to turn on (asked when run by hand;
 #                              none when no one is there to answer). Change them later with settings/install.py.
 #   ./setup.sh --with-massgen  also install the massgen CLI (explained below)
 #   ./setup.sh --no-rules      install only the skills pointer, not the writing and token rules
-#   ./setup.sh --uninstall     remove the block, the tune-up's hooks and any old hook (the skills stay; see README)
+#   ./setup.sh --uninstall     remove the block, the tune-up's hooks, its always-on list and any old hook (the skills stay; see README)
 #
 # It is idempotent: settings.json is backed up before an old hook is taken out, and the CLAUDE.md
 # block is replaced between its markers. It needs bash (Git Bash on Windows) and Python 3.
@@ -56,6 +57,11 @@ if [ "$LIST" = 1 ]; then
   echo
   $PY "$SRC/skill-router/find.py" --packs "$SKILLS_DIR"
   echo
+  if [ -f "$HERE/always-on.txt" ]; then
+    echo "Always on by pack: these packs also put one skill in Claude's skill list (always-on.txt)."
+    tr -d '\r' < "$HERE/always-on.txt" | awk '!/^#/ && NF > 1 {printf "  %-33s %s\n", $1, $2}'
+    echo
+  fi
   echo "./setup.sh --pack=NAME,NAME adds packs to the essentials; ./setup.sh --all installs every skill."
   exit 0
 fi
@@ -80,6 +86,7 @@ if os.path.exists(claudemd):
         print("    block removed from CLAUDE.md")
 PY
   [ -f "$HERE/settings/install.py" ] && TUNEUP_PYTHON="$PY" $PY "$HERE/settings/install.py" off all
+  [ ! -f "$CLAUDE_DIR/tuneup-always-on.txt" ] || { rm -f "$CLAUDE_DIR/tuneup-always-on.txt"; echo "    tuneup-always-on.txt removed"; }
   echo "Done. The skills in $SKILLS_DIR were left in place; README.md (Uninstall) shows how to remove only this repo's skills."
   exit 0
 fi
@@ -146,6 +153,48 @@ else
   done
   echo "    copied $n skills."
   [ ! -d "$SKILLS_DIR/skill-router" ] || printf '%s\n' "$HERE" > "$SKILLS_DIR/skill-router/source.txt"  # find.py names this clone's setup.sh for a missing pack
+  # Always on by pack (always-on.txt): a pack can put a skill its work calls on mid-task in Claude's skill list. The
+  # choices sit in ~/.claude/tuneup-always-on.txt as "<skill> on" or "<skill> off" lines; updates keep them, "off" included.
+  AON="$CLAUDE_DIR/tuneup-always-on.txt"; AOT="$HERE/always-on.txt"; add=""
+  if [ "$PICK" = pack ] && [ -f "$AOT" ]; then
+    add=$(for p in "${want[@]}"; do tr -d '\r' < "$AOT" | awk -v k="$p" '!/^#/ && NF > 1 && ($1 == k || index($1, k "/") == 1) {for (i = 2; i <= NF; i++) print $i}'; done)
+  fi
+  if [ -f "$AOT" ]; then
+    $PY - "$SKILLS_DIR" "$AOT" "$AON" $add <<'PY'
+import os, re, sys
+root, offer, kept = sys.argv[1:4]; new = sys.argv[4:]   # new: the skills this run's packs keep on
+def words(p):
+    if not os.path.exists(p): return []
+    return [l.split() for l in open(p, encoding="utf-8") if l.strip() and not l.lstrip().startswith("#")]
+offered = {s for w in words(offer) for s in w[1:]}       # skills some pack can turn on
+state = {}                                               # your choices: an "off" holds when its pack is installed again
+for w in words(kept):
+    if w[0] in offered: state[w[0]] = "off" if len(w) > 1 and w[1].lower() == "off" else "on"
+for n in new:
+    if n in offered: state.setdefault(n, "on")
+mine = sorted(n for n in state if state[n] == "on")      # the ones this install keeps in Claude's skill list
+on, off = [], []
+for n in sorted(offered):
+    p = os.path.join(root, n, "SKILL.md")
+    if not os.path.isfile(p): continue
+    t = open(p, encoding="utf-8").read()
+    m = re.match(r"---\r?\n(.*?\r?\n)---\r?\n", t, flags=re.S)
+    if not m: continue
+    fm = m.group(1); flag = re.search(r"(?m)^disable-model-invocation: true\r?\n", fm)
+    if n in mine:
+        on.append(n)
+        if not flag: continue
+        fm = fm.replace(flag.group(0), "", 1)
+    elif flag: continue
+    else: fm += "disable-model-invocation: true\n"; off.append(n)
+    open(p, "w", encoding="utf-8").write(t[:m.start(1)] + fm + t[m.end(1):])
+if state or os.path.exists(kept):
+    open(kept, "w", encoding="utf-8").write("# Skills your packs keep in Claude's skill list (always-on.txt in the tune-up). To put one back on call,\n"
+        "# change its \"on\" to \"off\" and run setup.sh again. Updates keep these choices.\n" + "".join(n + " " + state[n] + "\n" for n in sorted(state)))
+if on: print("    always on for your packs: " + ", ".join(on) + " (set on or off in " + kept + ")")
+if off: print("    back on demand: " + ", ".join(off))
+PY
+  fi
 fi
 
 # The router's catalog lists the whole collection (find.py tells installed skills from the rest); its index keeps only

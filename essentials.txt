@@ -1,43 +1,19 @@
-# Essentials: the skills to start with. `./setup.sh --essentials` installs only these.
-# One skill folder per line; lines starting with # are ignored.
+# Essentials: the core every install gets, for any kind of work. `./setup.sh --essentials` installs only these.
+# Packs add the skills for one kind of work at a time (./setup.sh --list). One skill folder per line; lines starting with # are ignored.
 
-# Finding skills, usage and handovers
+# Always on: in Claude's skill list in every session
 skill-router
+stop-slop
+verification-before-completion
+systematic-debugging
 context-optimization
 routine
-context-audit
-agent-handover
 
-# Planning and building
-brainstorming
+# On call: the skill search finds them when a task needs one
 grill-me
-writing-plans
-executing-plans
-subagent-driven-development
-using-git-worktrees
-test-driven-development
-systematic-debugging
-verification-before-completion
-requesting-code-review
-receiving-code-review
-finishing-a-development-branch
-
-# Code quality
-karpathy-coder
-code-reviewer
-focused-fix
-codebase-onboarding
-
-# Front end and testing
-frontend-design
-webapp-testing
-
-# Writing, research and documents
-stop-slop
 deep-research
 research-summarizer
 doc-coauthoring
-
-# Extending Claude
+agent-handover
+context-audit
 write-a-skill
-mcp-builder

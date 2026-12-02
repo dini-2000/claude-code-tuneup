@@ -4,7 +4,7 @@ Analysis, filings, earnings and market data: 68 skills in 5 packs. `./setup.sh -
 
 ## Financial analysis and valuation
 
-`./setup.sh --pack=finance/analysis` adds 6 skills: models, ratios, DCF and investment cases.
+`./setup.sh --pack=finance/analysis` adds 6 skills: models, ratios, DCF and investment cases. It also puts `financial-analyst` in Claude's skill list, so Claude can use it mid-task without a search.
 
 | Skill | What it does |
 |---|---|

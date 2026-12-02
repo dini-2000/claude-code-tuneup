@@ -72,7 +72,7 @@ Architecture, building, review and dev workflow: 73 skills in 4 packs. `./setup.
 
 ## Planning, debugging and git
 
-`./setup.sh --pack=engineering/workflow` adds 26 skills: plans, TDD, debugging, git worktrees and changelogs.
+`./setup.sh --pack=engineering/workflow` adds 26 skills: plans, TDD, debugging, git worktrees and changelogs. It also puts `test-driven-development` in Claude's skill list, so Claude can use it mid-task without a search.
 
 | Skill | What it does |
 |---|---|

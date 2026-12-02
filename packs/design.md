@@ -4,7 +4,7 @@ UI, graphics, brand and video: 23 skills in 3 packs. `./setup.sh --pack=design` 
 
 ## UI and front-end design
 
-`./setup.sh --pack=design/ui` adds 12 skills: interfaces, design systems and accessibility.
+`./setup.sh --pack=design/ui` adds 12 skills: interfaces, design systems and accessibility. It also puts `frontend-design` in Claude's skill list, so Claude can use it mid-task without a search.
 
 | Skill | What it does |
 |---|---|

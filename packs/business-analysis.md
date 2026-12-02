@@ -4,7 +4,7 @@ Requirements, specifications and processes: 7 skills in 2 packs. `./setup.sh --p
 
 ## Requirements and specifications
 
-`./setup.sh --pack=business-analysis/requirements` adds 4 skills: elicitation, BRDs and FRSs, technical specs and spec reviews.
+`./setup.sh --pack=business-analysis/requirements` adds 4 skills: elicitation, BRDs and FRSs, technical specs and spec reviews. It also puts `requirements-elicitation` in Claude's skill list, so Claude can use it mid-task without a search.
 
 | Skill | What it does |
 |---|---|

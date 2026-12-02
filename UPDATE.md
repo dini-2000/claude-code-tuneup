@@ -10,7 +10,7 @@ You are on the old setup if either of these prints something:
 grep -c "skill-router" ~/.claude/settings.json; ls ~/.claude/skills | wc -l
 ```
 
-A count near 536 means the old skill set. What changes: six skills stay in Claude's list and the rest cost nothing until used, the per-prompt echo gives way to a quick skill search Claude runs at the start of substantive tasks, and Claude Code stops dropping skill descriptions to fit its listing budget.
+A count near 536 means the old skill set. What changes: six skills, plus one for some packs, stay in Claude's list and the rest cost nothing until used, the per-prompt echo gives way to a quick skill search Claude runs at the start of substantive tasks, and Claude Code stops dropping skill descriptions to fit its listing budget.
 
 ---
 

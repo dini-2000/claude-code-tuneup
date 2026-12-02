@@ -4,7 +4,7 @@ Browser tests and test strategy: 15 skills in 2 packs. `./setup.sh --pack=testin
 
 ## Browser and end-to-end tests
 
-`./setup.sh --pack=testing/browser` adds 11 skills: Playwright commands (pw-*) and web app testing.
+`./setup.sh --pack=testing/browser` adds 11 skills: Playwright commands (pw-*) and web app testing. It also puts `webapp-testing` in Claude's skill list, so Claude can use it mid-task without a search.
 
 | Skill | What it does |
 |---|---|

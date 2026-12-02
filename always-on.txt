@@ -1,0 +1,16 @@
+# Always on by pack. Installing a pack puts the skills beside it in Claude's skill list, for work that calls on
+# them in the middle of a task or in quick follow-ups, which the skill search skips. Every other skill stays on
+# demand. Each listed skill costs about 20 to 200 tokens a session, so a pack names one at most.
+# A domain (marketing) covers its parts (marketing/content). setup.sh keeps your list in ~/.claude/tuneup-always-on.txt.
+# Pack                          Skill folder
+developer                       test-driven-development
+engineering/workflow            test-driven-development
+ba                              requirements-elicitation
+business-analysis/requirements  requirements-elicitation
+design/ui                       frontend-design
+writing/notes                   obsidian-markdown
+marketing/content               copywriting
+sales/selling                   cold-email
+finance/analysis                financial-analyst
+data/analysis                   statistical-analyst
+testing/browser                 webapp-testing

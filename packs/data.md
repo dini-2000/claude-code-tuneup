@@ -4,7 +4,7 @@ Analysis, data engineering and ML: 9 skills in 3 packs. `./setup.sh --pack=data`
 
 ## Analysis and statistics
 
-`./setup.sh --pack=data/analysis` adds 3 skills: statistics, data science and data quality.
+`./setup.sh --pack=data/analysis` adds 3 skills: statistics, data science and data quality. It also puts `statistical-analyst` in Claude's skill list, so Claude can use it mid-task without a search.
 
 | Skill | What it does |
 |---|---|

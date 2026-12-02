@@ -35,7 +35,7 @@ Strategy, content, conversion, ads, social and SEO: 78 skills in 6 packs. `./set
 
 ## Copy, content and email
 
-`./setup.sh --pack=marketing/content` adds 12 skills: copywriting, content plans, emails and landing pages.
+`./setup.sh --pack=marketing/content` adds 12 skills: copywriting, content plans, emails and landing pages. It also puts `copywriting` in Claude's skill list, so Claude can use it mid-task without a search.
 
 | Skill | What it does |
 |---|---|

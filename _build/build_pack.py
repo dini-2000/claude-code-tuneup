@@ -479,6 +479,11 @@ def write_pack_pages(repo, desc):
     groups = collections.defaultdict(list)
     for n in sorted(desc): groups[place.get(n, "")].append(n)
     pd = os.path.join(repo, "packs"); os.makedirs(pd, exist_ok=True)
+    aon, aot = {}, os.path.join(repo, "always-on.txt")  # always on by pack (1 Dec 2026): pack -> skills setup.sh puts in Claude's list
+    if os.path.exists(aot):
+        for l in open(aot, encoding="utf-8"):
+            if l.split()[1:] and not l.lstrip().startswith("#"): aon[l.split()[0]] = l.split()[1:]
+    code = lambda names: ", ".join(f"`{x}`" for x in names)
 
     def first(text, most=160):
         s = re.split(r"(?<=[.!?])\s", text, 1)[0]
@@ -491,7 +496,8 @@ def write_pack_pages(repo, desc):
         n = sum(len(groups[s[0]]) for s in subs)
         page = [f"# {d[1]}\n", f"{d[2][0].upper() + d[2][1:]}: {n} skills in {len(subs)} packs. `./setup.sh --pack={d[0]}` adds them all to the essentials, and each pack below can go on its own. [All packs](README.md)\n"]
         for s in subs:
-            page.append(f"## {s[1]}\n\n`./setup.sh --pack={s[0]}` adds {len(groups[s[0]])} skills: {s[2]}.\n\n| Skill | What it does |\n|---|---|\n"
+            also = f" It also puts {code(aon[s[0]])} in Claude's skill list, so Claude can use it mid-task without a search." if s[0] in aon else ""
+            page.append(f"## {s[1]}\n\n`./setup.sh --pack={s[0]}` adds {len(groups[s[0]])} skills: {s[2]}.{also}\n\n| Skill | What it does |\n|---|---|\n"
                         + "".join(f"| [`{k}`](../skills/{k}/SKILL.md) | {first(desc[k])} |\n" for k in groups[s[0]]))
         open(os.path.join(pd, d[0] + ".md"), "w", encoding="utf-8").write("\n".join(page)); pages.append(d[0] + ".md")
         rows.append(f"| [{d[1]}]({d[0]}.md) | `{d[0]}` | " + ", ".join(f"`{s[0].split('/', 1)[1]}` ({len(groups[s[0]])})" for s in subs) + f" | {n} |")
@@ -507,7 +513,10 @@ def write_pack_pages(repo, desc):
         "| Domain | Name | Packs (skills) | Skills |\n|---|---|---|---|\n" + "\n".join(rows) + "\n",
         "## Role packs\n",
         "A role pack gathers skills from several domains for one job. Each is a text file in this folder with one skill folder per line. To make your own, add a file named with letters, digits, hyphens or underscores, and `setup.sh` takes it by that name.\n",
-        "| Pack | For | Skills |\n|---|---|---|\n" + "\n".join(roles) + "\n"]))
+        "| Pack | For | Skills |\n|---|---|---|\n" + "\n".join(roles) + "\n"]
+        + (["## Always on by pack\n",
+            "Most skills stay on demand: the skill search finds each one when a task needs it. Some packs also put one skill in Claude's skill list, for work that needs it in the middle of a task or in a quick follow-up, when Claude doesn't search. Each adds about 20 to 200 tokens a session. [`always-on.txt`](../always-on.txt) holds the list, and `setup.sh` keeps yours in `~/.claude/tuneup-always-on.txt`: change a skill's `on` to `off` there and rerun `setup.sh` to put it back on demand, and updates keep that choice.\n",
+            "| Pack | Kept in Claude's skill list |\n|---|---|\n" + "\n".join(f"| `{k}` | " + ", ".join(f"[`{x}`](../skills/{x}/SKILL.md)" for x in v) + " |" for k, v in aon.items()) + "\n"] if aon else [])))
     stale = sorted(f for f in os.listdir(pd) if f.endswith(".md") and f != "README.md" and f not in pages)
     if stale: print("packs/: pages for domains that no longer exist:", ", ".join(stale))
 

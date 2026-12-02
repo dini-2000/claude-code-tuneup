@@ -4,7 +4,7 @@ Selling, customer success and buying: 18 skills in 3 packs. `./setup.sh --pack=s
 
 ## Prospecting, deals and proposals
 
-`./setup.sh --pack=sales/selling` adds 13 skills: outreach, deal desks, RFPs, proposals and RevOps.
+`./setup.sh --pack=sales/selling` adds 13 skills: outreach, deal desks, RFPs, proposals and RevOps. It also puts `cold-email` in Claude's skill list, so Claude can use it mid-task without a search.
 
 | Skill | What it does |
 |---|---|
