@@ -1,13 +1,16 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-  <img src="assets/hero-light.png" alt="Claude Code Tune-up. Claude Code for everyday work, tuned to yours. Tell Claude what you do and it installs the skills for that work, from 596 in 16 domains. All 596 indexed: a search finds the right one. Plain writing: a hook flags AI tells. Decks and docs: 60 themes, PDF and PPTX. Survives limits: saves before a cut-off. 596 skills, 16 domains, 58 packs.">
+  <img src="assets/hero-light.png" alt="Claude Code Tune-up, an independent project, not made by Anthropic. Claude Code for everyday work, tuned to yours. Tell Claude what you do and it installs the skills for that work, from 596 in 16 domains. Below, a mixing desk lights one lamp for each skill: writing 24, design 23, marketing 78, sales 18, product 27, analysis 7, leadership 59, finance 68, compliance 29, research 15, data 9, engineering 73, testing 15, DevOps 20, security 67 and AI agents 63, beside a skill-router knob that finds the right one.">
 </picture>
 
 # Claude Code Tune-up
 
 Claude Code is known as a coding tool, and it works as well for reports, decks, research and analysis. The tune-up sets it up for that everyday work. Tell Claude what you do and it installs 13 essentials that any work uses, plus the skills for your kind of work, from 596 in 16 domains. Every skill is indexed on your computer, so a search of about 200 tokens finds the right one for each task. Hooks run the same checks in every session, and your work stays in plain files on your own computer.
 
-This is an independent project, not made by Anthropic. Its skills come from 20 open-source collections, this one among them, and each keeps its author's licence and credit (see [Credits](#credits)).
+The skills come from 20 open-source collections, this one among them, and each keeps its author's licence and credit (see [Credits](#credits)).
+
+> [!NOTE]
+> **Disclaimer:** this is an independent project, not made or endorsed by Anthropic. Claude and Claude Code are Anthropic's products.
 
 ## Quick start
 
@@ -31,7 +34,7 @@ cd claude-code-tuneup
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.png">
-  <img src="assets/flow-light.png" alt="How it works, in three steps. One, tell Claude your work: you say you run marketing for a small software company, and Claude offers the 13 essentials plus the marketing domain, 78 skills. Two, it installs what fits: 13 essentials plus 78 marketing skills, 91 installed, 7 always on and 84 on call. Three, each task finds its skill: a search for writing copy for a pricing page puts copywriting first, then copy-editing, with the best match covering 100% of the terms, and Claude reads copywriting and follows it. Below: left a skill out? The search still knows all 596, names the pack that holds it, and Claude asks before adding it.">
+  <img src="assets/flow-light.png" alt="How it works, in three steps. One, tell Claude your work: you say you run marketing for a small software company, and Claude offers the 13 essentials plus the marketing domain, 78 skills. Two, it installs what fits: 13 essentials plus 78 marketing skills, 91 installed, 7 always on and 84 on call. Three, each task finds its skill: a search for writing copy for a pricing page puts copywriting first, then copy-editing, with the best match covering 100% of the terms, and Claude reads copywriting and follows it.">
 </picture>
 
 The numbers come from a real install. The marketer gets 91 skills: the 13 essentials and the 78 in the marketing domain. Seven sit in Claude's skill list in every session, the six always-on essentials plus `copywriting`, which the marketing content pack keeps on. The other 84 cost no context until a task calls for one, and step 3 is the search's actual output for that task.
@@ -40,7 +43,7 @@ The numbers come from a real install. The marketer gets 91 skills: the 13 essent
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/essentials-dark.png">
-  <img src="assets/essentials-light.png" alt="The essentials, in every install: 13 skills that any kind of work uses. Always on, in Claude's skill list every session, about 430 tokens: skill-router finds the right skill for each task; stop-slop takes AI tells out of writing; verification-before-completion checks work before calling it done; systematic-debugging finds the cause before fixing a bug; context-optimization keeps context lean so limits last; routine lowers effort for mechanical steps. Packs can add one each, such as copywriting with marketing/content. On call, loaded when a task needs one, no context until used: grill-me questions a plan until it holds up; deep-research researches across many sources; research-summarizer summarizes papers and reports; doc-coauthoring drafts documents with you; agent-handover keeps long work resumable; context-audit trims what loads every session; write-a-skill turns a workflow into a skill. Packs add the skills for your kind of work, on call like these seven.">
+  <img src="assets/essentials-light.png" alt="13 skills that any work uses, drawn as guitar pedals. Six have their lamp lit and are always on: skill-router finds the right skill for each task; stop-slop takes AI tells out of writing; verification-before-completion checks work before calling it done; systematic-debugging finds the cause before fixing a bug; context-optimization keeps context lean so limits last; routine lowers effort for mechanical steps. Seven are unlit and on call, with no context used until a task needs one: grill-me questions a plan until it holds up; deep-research researches across many sources; research-summarizer summarizes papers and reports; doc-coauthoring drafts documents with you; agent-handover keeps long work resumable; context-audit trims what loads every session; write-a-skill turns a workflow into a skill. Packs add the skills for your kind of work, on call like these seven.">
 </picture>
 
 Every install starts with these 13. The six always-on skills sit in Claude's skill list, so Claude uses them without a search. The seven on call cost no context until a task needs one, and you can run any of them as `/name`. If you write code, add the `developer` pack, 16 skills for planning, building, reviewing and testing code. To change what the essentials hold, edit [`essentials.txt`](essentials.txt) before running `setup.sh`.
@@ -49,10 +52,14 @@ Every install starts with these 13. The six always-on skills sit in Claude's ski
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/packs-dark.png">
-  <img src="assets/packs-light.png" alt="Sixteen kinds of work with their skill counts: writing 24, design 23, marketing 78, sales 18, product 27, business analysis 7, leadership 59, finance 68, compliance 29, research 15, data 9, engineering 73, testing 15, DevOps 20, security 67, and AI agents and Claude Code 63.">
+  <img src="assets/packs-light.png" alt="Packs for the work you do: 16 domains and 58 packs, take a whole domain or one part of it. Sixteen colour tiles give each domain its skill count and its parts: writing 24, design 23, marketing 78, sales 18, product 27, business analysis 7, leadership 59, finance 68, compliance 29, research 15, data 9, engineering 73, testing 15, DevOps 20, security 67, and AI agents and Claude Code 63. Every pack comes with the 13 essentials.">
 </picture>
 
 The 596 skills sit in 16 domains and 58 packs, one pack per kind of task, such as `marketing/seo` or `finance/filings`. Three role packs gather the skills for one job from several domains: `developer` for people who write code, `ba` for business analysts and `technical-ba` to go with it. When Claude installs the tune-up, it asks what work you do and suggests the 13 essentials plus the packs that fit. `./setup.sh --list` prints the whole menu, and [packs/](packs/README.md) lists every skill in each pack.
+
+<img src="assets/tune-mix.gif" alt="An animation titled Your work sets the mix. Seven people say what they do, such as: I run marketing for a small software company. For each one it shows the setup command, the number of skills installed (91, 27, 40, 46, 61, 29 and 596), how many stay on and how many are on call, and a mixing desk with those skills lit by domain.">
+
+Every count in the animation comes from a real `setup.sh` run.
 
 Some packs also keep one skill always on, because their work needs it in the middle of a task or in a quick follow-up, where Claude doesn't search. `marketing/content` keeps `copywriting` on, for instance, and `developer` keeps `test-driven-development` on. Each adds about 20 to 200 tokens, so the essentials and two packs keep at most eight skills in Claude's list, under 1,000 tokens. [`always-on.txt`](always-on.txt) holds the list.
 
@@ -60,7 +67,7 @@ Some packs also keep one skill always on, because their work needs it in the mid
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/search-dark.png">
-  <img src="assets/search-light.png" alt="All 596 skills indexed, each one a search away. Claude's skill list holds only the always-on skills; the rest wait in an index on your disk, which costs nothing until a task starts and Claude searches it. Left, installed, so Claude loads it, on a marketing install: a search for writing copy for a pricing page lists copywriting, then copy-editing, and the best match covers 100% of the terms. Right, not installed, so Claude asks first, on the same install: a search for preparing for a SOC 2 audit finds a best match covering only 14% of the terms and names soc2-compliance, in the compliance/security-privacy pack, as closer, with the setup command to run once the user agrees. Below, what it costs: about 1,100 tokens a session, plus about 200 for each search. The index costs 0 tokens until searched, each search about 200, the six always-on skills about 430 and the CLAUDE.md rules about 650.">
+  <img src="assets/search-light.png" alt="Every skill, one search away. An arch of 595 lights, one for each skill in the index, coloured by domain. The index costs 0 tokens until a search, and each search costs about 200. Left, installed, so Claude loads it: a search for writing copy for a pricing page lists copywriting, then copy-editing, and the best match covers 100% of the terms. Right, not installed, so Claude asks first: a search for preparing for a SOC 2 audit finds a best match covering 14% of the terms and names soc2-compliance, in the compliance/security-privacy pack, as closer.">
 </picture>
 
 At the start of each substantive task, such as research, an analysis, a document or a build, Claude runs one search with three to six key terms. The search ranks the skill index on your computer in about a tenth of a second and prints the closest installed skills, and Claude reads the one that fits. When a skill you didn't install fits better, the search names it and its pack, and Claude asks you before adding the pack. Follow-ups, quick questions and chores skip the search. [How the skill search works](#how-the-skill-search-works) has the details.
@@ -71,7 +78,7 @@ At the start of each substantive task, such as research, an analysis, a document
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/writing-dark.png">
-  <img src="assets/writing-light.png" alt="Before and after. Before: a 29-word paragraph with seven marked tells, from a stock opener to an em dash and a filler adverb. After: 23 plain words with three numbers and no tells.">
+  <img src="assets/writing-light.png" alt="Noise in, plain words out. On the left, a spiky wave and a 29-word paragraph with seven marked tells and no numbers, from a stock opener to a list of three by reflex. A stop-slop knob sits between. On the right, a smooth wave and 23 plain words with three numbers and no tells.">
 </picture>
 
 The stop-slop skill lists the patterns that make text read as machine-written. Its setting loads the quick checks at the start of each session, reminds Claude to run them when a prompt asks for prose, and lints the Markdown, HTML and text files Claude saves, naming each tell it finds. It leaves Claude's own notes, such as `CLAUDE.md`, alone.
@@ -80,7 +87,7 @@ The stop-slop skill lists the patterns that make text read as machine-written. I
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/session-dark.png">
-  <img src="assets/session-light.png" alt="One session as a timeline: the stop-slop reminder on a prompt, a skill search, the lint naming three tells in a saved file, the download guard denying curl -o, and the save reminder near compaction.">
+  <img src="assets/session-light.png" alt="Checks that always run, drawn as a step sequencer: the stop-slop reminder on a prompt at 09:02, a skill search at 09:03, the lint naming three tells in a saved file at 09:18, the download guard denying curl -o at 09:26, and the save reminder near compaction at 09:41, each with the text it printed. Four are hooks, and the skill search is a rule Claude follows.">
 </picture>
 
 Each step above is real output from the tune-up. The skill search comes from the `CLAUDE.md` block and the rest are hooks, which `settings/install.py` turns on and off without touching your own `settings.json` entries.
@@ -89,7 +96,7 @@ Each step above is real output from the tune-up. The skill search comes from the
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/handover-dark.png">
-  <img src="assets/handover-light.png" alt="A project folder with CLAUDE.md, IN PROGRESS.md, NOTES.md, a deck folder, source, build and old, beside three steps: usage runs high, cut off, picked up.">
+  <img src="assets/handover-light.png" alt="Work that survives limits. A cassette whose label lists a project folder: CLAUDE.md, IN PROGRESS.md, NOTES.md, a deck folder, source, build and old, with git push as its backup. Beside it, record, stop and play buttons stand for three moments: usage runs high, cut off, picked up.">
 </picture>
 
 The agent-handover skill sets out these files, when to update them and how a fresh session picks up. The save-before-limit setting asks Claude to bring `IN PROGRESS.md` up to date as the chat nears compaction and, in the desktop app, at 90% and 97% of a usage limit. When a limit ends a turn, it still adds a dated line to the file, so the next session knows where the work stopped.
@@ -108,6 +115,11 @@ The decks-docs-graphics skill builds slide decks, paged documents and graphics i
 ## Claude Code or Cowork?
 
 If you use Cowork, Claude Code runs the same kind of agent. Anthropic says Cowork "uses the same agentic architecture that powers Claude Code, with no terminal required" ([Cowork guide](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)). Claude Code lets you shape that agent and decide what it spends, through files on your own computer. Its docs describe these controls, and the tune-up uses each one:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/controls-dark.png">
+  <img src="assets/controls-light.png" alt="Four controls, set for your work, drawn as four knobs. CLAUDE.md, about 650 tokens of working rules read in every conversation. Hooks, the checks you pick: plain writing, a progress save before a limit, safer downloads. Skill loading, 6 on and the rest on call until a search of about 200 tokens finds one. Effort, down to medium when the routine skill sees only notes, renames and commits left.">
+</picture>
 
 | Control | What Claude Code's docs say | What the tune-up does with it |
 |---|---|---|
@@ -130,6 +142,11 @@ Cowork suits you if you'd rather start without setting anything up. It runs in t
 <sub>Checked against Anthropic's pages on 2 December 2026. Both products change often, so the linked pages have the latest.</sub>
 
 ## Spend less of your limit
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/budget-dark.png">
+  <img src="assets/budget-light.png" alt="6 on the list, 590 on call. Three light meters, one light for 200 tokens: listing the descriptions of all 596 skills takes about 60,000 tokens, the room Claude Code gives them is 2,000, 1% of a 200,000-token window, and the six the tune-up lists take about 430. Below, five knobs: 0 for the index until a search, about 200 for one skill search, about 400 for the stop-slop checks at session start, about 430 for the six always-on skills and about 650 for the working rules in CLAUDE.md.">
+</picture>
 
 - `routine` drops Claude's effort to medium for the rest of a turn once only mechanical steps are left, such as notes, renames and commits. It is one of the six always-on skills, so Claude calls it without being asked.
 - `context-audit` measures what loads into every session (`CLAUDE.md` files, the memory index, connectors and their tools), moves history to `NOTES.md` word for word, shortens the memory index and suggests connectors to turn off. Ask for it when chats compact early or use up limits fast.
